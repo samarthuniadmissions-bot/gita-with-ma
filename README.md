@@ -1,8 +1,8 @@
 # gita-with-ma
 
-[Learn with Ma](https://ma-teaches-geeta.rishika3008.chatgpt.site/) · [First shloka](https://ma-teaches-geeta.rishika3008.chatgpt.site/bhagavad-gita/1/1)
+[Learn with Maa](https://ma-teaches-geeta.rishika3008.chatgpt.site/) · [First shloka](https://ma-teaches-geeta.rishika3008.chatgpt.site/bhagavad-gita/1/1)
 
-Ma recites the Bhagavad Gita and explains each shloka in Hindi. The site pairs her recordings with Sanskrit text, transliteration, translations and practice exercises.
+Maa recites the Bhagavad Gita and explains each shloka in Hindi. The site pairs her recordings with Sanskrit text, transliteration, translations and practice exercises.
 
 ## Local preview
 
@@ -19,6 +19,6 @@ The public site is hosted separately. A GitHub commit alone does not deploy a ne
 
 ## Source snapshot
 
-Source synchronized from published Sites version 20 (commit `ee239fff6dbd67c2a05ceac368a3992943969584`). The website pages, designs, lesson data, founder note and assets are copied as-is. The site-specific hosting manifest, Search Console ownership verification tag and sensitive authentication configuration are excluded; runtime authorization uses environment bindings. This repository retains the local preview. No rebuild or deployment was performed.
+Source synchronized from published Sites version 21 (commit `1f80bf226ee24af6d80e5063a1d8fa291113363f`). The website pages, designs, lesson data, founder note and assets are copied as-is. The site-specific hosting manifest, Search Console ownership verification tag and sensitive authentication configuration are excluded; runtime authorization uses environment bindings. This repository retains the local preview. No rebuild or deployment was performed.
 
 The live site restricts anonymous visitors to three distinct videos, offers free sign-in thereafter, includes the founder note only on the homepage, and provides speed and 10-second skip controls for all video lessons. AI dubbing and subtitles are enabled only where the actual verified language tracks exist; shloka 1.1 has the existing multilingual tracks.

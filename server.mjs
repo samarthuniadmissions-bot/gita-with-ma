@@ -22,7 +22,7 @@ if(path.startsWith('/bhagavad-gita/')&&path!=='/bhagavad-gita/1/1'){
  const route=([c,n])=>'/bhagavad-gita/'+c+'/'+n
  const i=list.findIndex(v=>route(v)===path)
  if(i<0)return error(404)
- const [c,n,sa]=list[i],meaning=list[i].at(-1),title='Bhagavad Gita '+c+'.'+n+' | Gita with Ma'
+ const [c,n,sa]=list[i],meaning=list[i].at(-1),title='Bhagavad Gita '+c+'.'+n+' | Gita with Maa'
  const canonical='https://ma-teaches-geeta.rishika3008.chatgpt.site'+path
  const video=catalogue['/api/video/'+i]||i===33?'<video controls playsinline preload="none" src="/api/video/'+i+'"></video>':''
  const links=[i-1,i+1].filter(k=>list[k]).map(k=>'<a href="'+route(list[k])+'">Shloka '+list[k][0]+'.'+list[k][1]+'</a>').join(' · ')
