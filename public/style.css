@@ -82,3 +82,34 @@ header{background:#fffef9;border-width:1px}header .brand{font:normal 23px/1.1 Lo
 .movieControls .seekButton:hover{background:#e7efe6}
 .movieControls .trackStatus{flex-basis:100%;font-weight:400;font-size:13px;color:#617374;text-align:left;margin:2px 0}
 .movieControls select{max-width:min(100%,240px)}
+
+/* Maa motion polish */
+@keyframes maa-rise { from { opacity:0; transform:translateY(10px) } to { opacity:1; transform:translateY(0) } }
+@keyframes maa-unfold { from { opacity:0; transform:scale(.96) } to { opacity:1; transform:scale(1) } }
+@keyframes maa-lotus { from { transform:rotate(-9deg) scale(.9); opacity:.75 } to { transform:rotate(0) scale(1); opacity:1 } }
+@keyframes maa-progress { from { transform:scaleX(.12) } to { transform:scaleX(1) } }
+@keyframes maa-sheen { from { transform:translateX(-125%); opacity:0 } 35% { opacity:.55 } to { transform:translateX(125%); opacity:0 } }
+@media (prefers-reduced-motion:no-preference) {
+  .brand svg { animation:maa-lotus 650ms cubic-bezier(.2,.8,.2,1) both }
+  .unit,.panel,.box,.film { animation:maa-rise 480ms cubic-bezier(.2,.8,.2,1) both }
+  .unit { position:relative; isolation:isolate; overflow:hidden }
+  .unit::after { content:''; position:absolute; pointer-events:none; z-index:-1; inset:0; background:linear-gradient(105deg,transparent 24%,#ffffff19 44%,transparent 64%); animation:maa-sheen 1550ms 140ms ease-out both }
+  .readList .entry,.chapters a { animation:maa-rise 350ms ease both; animation-delay:calc(min(var(--maa-order,0),5)*45ms) }
+  .readList .entry:nth-child(2),.chapters a:nth-child(2){--maa-order:1}
+  .readList .entry:nth-child(3),.chapters a:nth-child(3){--maa-order:2}
+  .readList .entry:nth-child(4),.chapters a:nth-child(4){--maa-order:3}
+  .readList .entry:nth-child(5),.chapters a:nth-child(5){--maa-order:4}
+  .track b { transform-origin:left center; animation:maa-progress 650ms cubic-bezier(.2,.8,.2,1) both }
+  dialog[open] { animation:maa-unfold 230ms ease-out both }
+  .btn,.film,.chapters a,.readList .entry,.seekButton { transition:transform 180ms ease,background-color 180ms ease,border-color 180ms ease,box-shadow 180ms ease,color 180ms ease }
+  @media(hover:hover) and (pointer:fine){
+    .chapters a:hover,.film:hover { transform:translateY(-3px); box-shadow:0 8px 18px #243e3420 }
+    .readList .entry:hover .entry-action { transform:translateX(3px) }
+    .readList .entry-action { transition:transform 180ms ease }
+    .btn:hover { transform:translateY(-2px) }
+  }
+  .btn:active,.seekButton:active { transform:scale(.98) }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important }
+}
