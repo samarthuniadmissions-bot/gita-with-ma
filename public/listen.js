@@ -114,6 +114,7 @@ function movieControls(v,first,lessonIndex){
   cc.value=actualCaptions.includes(prefs.captions)?prefs.captions:'off'
   for(const lang of actualCaptions){let t=document.createElement('track');t.kind='subtitles';t.label=langs[lang];t.srclang=lang;t.src=base+lang+'.vtt';v.append(t)}
   status.textContent=actualAudio.length===all.length&&actualCaptions.length===all.length?'':tr('Only verified audio and subtitle tracks are enabled. Other languages are not yet available for this lesson.','केवल सत्यापित ऑडियो और उपशीर्षक चालू हैं। इस पाठ के लिए अन्य भाषाएँ अभी उपलब्ध नहीं हैं।')
+  if(!first&&actualAudio.length>1&&!controls.querySelector('.voiceCredits')){const credit=document.createElement('a');credit.className='voiceCredits link';credit.href='/language-track-credits.txt';credit.target='_blank';credit.rel='noopener';credit.textContent=tr('AI voice credits','एआई आवाज़ का श्रेय');controls.append(credit)}
   changeVoice(false);changeCaptions(false)
  }
  if(first)setTracks(all.filter(x=>x!=='hi'),all)

@@ -1,0 +1,19 @@
+Maa Teaches Geeta — first-Adhyaya translated audio and captions
+
+The new dubbed tracks use generic, locally synthesized Piper neural speech; they are not clones of Phool Nathani's voice. Maa's original Hindi/Sanskrit recording remains available separately. Caption translations follow the spoken lesson, with cue timing derived from its audio.
+
+Piper: https://github.com/OHF-Voice/piper1-gpl
+Voice model cards: https://huggingface.co/rhasspy/piper-voices
+English: en_US-ljspeech-medium, LJSpeech (public domain), https://keithito.com/LJ-Speech-Dataset/
+Spanish: es_ES-sharvard-medium, Edinburgh Speech Corpora (CC BY 3.0), https://datashare.ed.ac.uk/handle/10283/574
+French: fr_FR-siwis-medium, SIWIS (CC BY 4.0), https://datashare.is.ed.ac.uk/handle/10283/2353
+German: de_DE-thorsten-medium, Thorsten Voice (CC0), https://github.com/thorstenMueller/Thorsten-Voice
+Italian: it_IT-paola-medium, OHF Voice Datasets (CC0), https://github.com/OHF-Voice/voice-datasets
+Portuguese: pt_BR-faber-medium, OHF Voice Datasets (CC0), https://github.com/OHF-Voice/voice-datasets
+Gujarati: gu_IN-google-medium, OpenSLR 78 (CC BY-SA 4.0), https://openslr.org/78/
+Marathi: mr_IN-google-medium, OpenSLR 64 (CC BY-SA 4.0), https://openslr.org/64/
+Tamil: ta_IN-google-medium, OpenSLR 65 (CC BY-SA 4.0), https://openslr.org/65/
+Bengali: bn_IN-rasa_female-medium, AI4Bharat Rasa (CC BY 4.0), https://huggingface.co/datasets/ai4bharat/Rasa
+Japanese: ja_JP-kokoro-medium, Kokoro Speech Dataset (CC0), https://github.com/kaiidams/Kokoro-Speech-Dataset
+
+Dataset and model attribution does not alter the rights in the original lesson videos or founder's content.
