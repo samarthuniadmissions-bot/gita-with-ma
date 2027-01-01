@@ -1,5 +1,5 @@
 {
-  "published_source_commit": "d00a1a33d52dbb64141ec2520cb05bcfd3ec3bb3",
+  "published_source_commit": "22a4362bbd55882d150875ffa42644cc8d3ddbd6",
   "published_site": "https://ma-teaches-geeta.rishika3008.chatgpt.site",
   "hosted_media_note": "These routes reference the existing hosted video objects, governed by the three-guest-video allowance and free sign-in. The alternative take of 1.1 is no longer offered; its original object is retained on the host. Full-size bytes are not committed. A separate deployment needs a compatible object store and media copy.",
   "hosted_media": [
@@ -241,6 +241,46 @@
       "label": "1.10",
       "size_bytes": 172620271,
       "object_id": "d12f8534ec89a50e31cd9984c2eeee13b0f4e464fcdef6eb3e65ce348d276980",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/20",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/20",
+      "label": "1.21",
+      "size_bytes": 165471747,
+      "object_id": "1896e25875c8685ee8ee14ddbc67036dcc5878eea2b73a0765ebed6ee92e90df",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/21",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/21",
+      "label": "1.22",
+      "size_bytes": 180393632,
+      "object_id": "8fd1c354d2dc7ef0820066868744cc852f739211ad8975abd601a66a0cd61cca",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/22",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/22",
+      "label": "1.23",
+      "size_bytes": 188076935,
+      "object_id": "b24f758f4e39babb7e4e05c661456556a7f2002966ff5999b847a36a84080d83",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/23",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/23",
+      "label": "1.24",
+      "size_bytes": 197095977,
+      "object_id": "ff503df973a045020155236ff363c4feb688395e7d0d91bda0f7b1c6728bd0b7",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/24",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/24",
+      "label": "1.25",
+      "size_bytes": 174438109,
+      "object_id": "c56b63fbb64d6dc121852791914d5e0a45587125fef5619fc2a18f1e0d479eff",
       "chunk_bytes": 2097152
     }
   ],

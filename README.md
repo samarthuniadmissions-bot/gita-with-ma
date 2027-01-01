@@ -19,6 +19,6 @@ The public site is hosted separately. A GitHub commit alone does not deploy a ne
 
 ## Source snapshot
 
-Source synchronized from published Sites version 25 (commit `d00a1a33d52dbb64141ec2520cb05bcfd3ec3bb3`). The website pages, designs, lesson data, founder note and assets are copied as-is. The site-specific hosting manifest, Search Console ownership verification tag and sensitive authentication configuration are excluded; runtime authorization uses environment bindings. This repository retains the local preview. No rebuild or deployment was performed.
+Source synchronized from published Sites version 27 (commit `22a4362bbd55882d150875ffa42644cc8d3ddbd6`). The website pages, designs, lesson data, founder note and assets are copied as-is. The site-specific hosting manifest, Search Console ownership verification tag and sensitive authentication configuration are excluded; runtime authorization uses environment bindings. This repository retains the local preview. No rebuild or deployment was performed.
 
 The live site restricts anonymous visitors to three distinct videos, offers free sign-in thereafter, includes the founder note only on the homepage, and provides speed and 10-second skip controls for all video lessons. AI dubbing and subtitles are enabled only where the actual verified language tracks exist; shloka 1.1 has the existing multilingual tracks.
