@@ -1,0 +1,107 @@
+const prefs={lang:'en',words:true,speed:1,movie:1,track:'hi',captions:'off',...JSON.parse(localStorage.getItem('ma-settings')||'{}')}
+const pref=(key,val)=>{prefs[key]=val;localStorage.setItem('ma-settings',JSON.stringify(prefs))}
+const tr=(en,hi)=>prefs.lang==='hi'?hi:en
+const speeds=(k,fn)=>`<select aria-label="${k=='speed'?tr('Recitation speed','पाठ की गति'):tr('Video speed','वीडियो की गति')}" onchange="pref('${k}',+this.value);${fn}">${[.5,.75,1,1.25,1.5,2].map(n=>`<option value="${n}" ${prefs[k]==n?'selected':''}>${n}×</option>`).join('')}</select>`
+function settings(){
+ const d=$('dialog')
+ d.innerHTML=`<div class="pad settings"><button aria-label="Close" onclick="this.closest('dialog').close()">${icon('close')}</button><h2>${tr('Settings','सेटिंग्स')}</h2>
+ <div class="row">Language · भाषा<select aria-label="Language" onchange="pref('lang',this.value);render();settings()"><option value="en">English</option><option value="hi" ${prefs.lang=='hi'?'selected':''}>हिन्दी</option></select></div>
+ <div class="row">${tr('Word audio','शब्द सुनें')}<input type="checkbox" aria-label="Word audio" ${prefs.words?'checked':''} onchange="switchWords(this.checked)"></div>
+ <div class="row">${tr('Shloka speed','श्लोक की गति')}${speeds('speed','changeSpeed()')}</div>
+ <div class="row">${tr('Video speed','वीडियो की गति')}${speeds('movie','movieSpeed()')}</div>
+ <p class="muted">${tr('Tap Sanskrit words to hear them using your device’s Sanskrit or Hindi voice. Some devices need a Hindi voice installed.','शब्द सुनने के लिए उन पर टैप करें। कुछ उपकरणों में हिन्दी की आवाज़ इंस्टॉल करनी होगी।')}</p></div>`
+ d.showModal()
+}
+function listenBar(i){return `<div class="listen"><button class="playVerse" onclick="playVerse(${i})" data-id="${i}">${icon('play')}${tr('Listen','सुनें')}</button>${speeds('speed','changeSpeed()')}<button id="wordToggle" aria-pressed="${prefs.words}" onclick="switchWords(!prefs.words)">${wordLabel()}</button></div><div class="audioHint" role="status">${hint(i)}</div>`}
+function hint(i){return (!i?tr('Synthetic reading','कृत्रिम वाचन'):tr('Device voice','डिवाइस की आवाज़'))+' · '+(prefs.words?tr('Tap a word to hear it','शब्द सुनने के लिए टैप करें'):tr('Word audio off','शब्दों की आवाज़ बंद है'))}
+function wordLabel(){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h4l5-5v16l-5-5H3Z M${prefs.words?'15 8q4 4 0 8M18 5q7 7 0 14':'15 9l7 7M22 9l-7 7'}"/></svg>`+tr('Words','शब्द')+' · '+(prefs.words?tr('On','चालू'):tr('Off','बंद'))}
+function switchWords(on){
+ pref('words',on);stopSpeech()
+ let t=$('#wordToggle');if(!t)return
+ t.innerHTML=wordLabel();t.setAttribute('aria-pressed',on)
+ document.querySelectorAll('.say').forEach(b=>b.disabled=!on)
+ $('.audioHint').textContent=hint(+$('.playVerse').dataset.id)
+}
+function clickable(line){return line.replace(/[ऀ-॥]+/gu,x=>x.replace(/[^।॥]+/gu,w=>/[अ-ह]/.test(w)?`<button class="say" ${prefs.words?'':'disabled'} onclick="say(this,this.textContent)">${w}</button>`:w))}
+function devanagari(x){
+ const dict={'a':'अ','ā':'आ','i':'इ','ī':'ई','u':'उ','ū':'ऊ','ṛi':'ऋ','ṝī':'ॠ','e':'ए','ai':'ऐ','o':'ओ','au':'औ'},marks={'a':'','ā':'ा','i':'ि','ī':'ी','u':'ु','ū':'ू','ṛi':'ृ','ṝī':'ॄ','e':'े','ai':'ै','o':'ो','au':'ौ'}
+ const cs=Object.fromEntries('k kh g gh ṅ ch chh j jh ñ ṭ ṭh ḍ ḍh ṇ t th d dh n p ph b bh m y r l v śh ṣh s h ś ṣ'.split(' ').map((k,j)=>[k,'कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहशष'[j]]))
+ let out='',last=false
+ for(let token of x.toLowerCase().replace(/-/g,'').match(/chh|ch|[kgjṭḍtdpbśṣ]h|ai|au|ṛi|ṝī|./gu)||[]){
+ if(cs[token]){out+=(last?'्':'')+cs[token];last=true;continue}
+ if(dict[token])out+=last?marks[token]:dict[token]
+ else out+=(last?'्':'')+({'ṁ':'ं','ṃ':'ं','ḥ':'ः','’':'ऽ'}[token]||token)
+ last=false}
+ return out+(last?'्':'')
+}
+let clip=null,active=null,serial=0
+function stopSpeech(){
+ serial++
+ if(clip){clip.pause();clip=null}
+ window.speechSynthesis?.cancel()
+ if(active){active.classList.remove('speaking');active=null}
+ const b=$('.playVerse')
+ if(b){b.innerHTML=icon('play')+tr('Listen','सुनें');$('.audioHint').textContent=hint(+b.dataset.id)}
+}
+function say(el,text,full=false){
+ if(!full&&!prefs.words)return
+ stopSpeech();$('video')?.pause()
+ const id=serial
+ active=el;el.classList.add('speaking')
+ if(full)el.textContent=tr('Stop','रोकें')
+ const end=()=>{if(serial===id)stopSpeech()}
+ const failed=()=>{if(id!==serial)return;end();notify(tr('Enable a Hindi or Sanskrit voice on this device to listen.','सुनने के लिए हिन्दी या संस्कृत की आवाज़ चालू करें।'))}
+ const speak=()=>{
+ const synth=window.speechSynthesis
+ if(!synth)return failed()
+ const voices=synth.getVoices()
+ const voice=voices.find(v=>/^sa[-_]|^sa$/i.test(v.lang))||voices.find(v=>/^hi[-_]|^hi$/i.test(v.lang))
+ if(voices.length&&!voice)return failed()
+ const u=new SpeechSynthesisUtterance(text.replace(/[.\d]+/g,'').replace(/[।॥\n]+/g,', '))
+ if(voice)u.voice=voice
+ u.lang=voice?.lang||'hi-IN';u.rate=.84*prefs.speed;u.onend=end;u.onerror=failed;synth.speak(u)
+ }
+ if(full&&el.dataset.id==='0'){
+ clip=new Audio('/api/first/recitation.mp3');clip.playbackRate=prefs.speed;clip.onended=end;clip.play().catch(()=>{if(serial===id){clip=null;$('.audioHint').textContent=tr('Device voice','डिवाइस की आवाज़');speak()}})
+ }else speak()
+}
+function playVerse(i){let b=$('.playVerse');if(active===b)return stopSpeech();say(b,verses[i][2],true)}
+function changeSpeed(){document.querySelectorAll('select[onchange*="changeSpeed"]').forEach(s=>s.value=prefs.speed);if(clip)clip.playbackRate=prefs.speed;else if(active?.classList.contains('playVerse'))say(active,verses[+active.dataset.id][2],true)}
+function movieSpeed(){let v=$('video');if(v)v.playbackRate=prefs.movie;document.querySelectorAll('select[onchange*="movieSpeed"]').forEach(s=>s.value=prefs.movie)}
+function movieControls(v,first){
+ const langs={hi:'हिन्दी',en:'English',gu:'ગુજરાતી',mr:'मराठी',bn:'বাংলা',ta:'தமிழ்',es:'Español',pt:'Português (Brasil)',de:'Deutsch',fr:'Français',it:'Italiano',ja:'日本語'}
+ const options=audio=>Object.entries(langs).map(([code,name])=>`<option value="${code}">${name}${audio?' · '+(code==='hi'?tr('Ma','मा'):tr('AI dub','एआई डब')):''}</option>`).join('')
+ const controls=document.createElement('div');controls.className='movieControls'
+ controls.innerHTML=`<div>${tr('Speed','गति')} ${speeds('movie','movieSpeed()')}</div>`+(first?`<div>${tr('Audio','आवाज़')} <select aria-label="Video audio" id="voiceTrack">${options(true)}</select></div><div>${tr('Subtitles','उपशीर्षक')} <select aria-label="Subtitles" id="cc"><option value="off">${tr('Off','बंद')}</option>${options(false)}</select></div>`:'')
+ if(first)controls.insertAdjacentHTML("afterbegin",'<select aria-label="Playback quality" id="resolution"><option value="full">Full HD · 1080p</option><option value="lite">Data saver</option></select>');v.after(controls);v.playbackRate=prefs.movie
+ v.addEventListener('play',stopSpeech)
+ if(!first)return
+ const quality=$('#resolution')
+ quality.onchange=()=>{
+  const position=v.currentTime,playing=!v.paused,rate=v.playbackRate
+  v.pause()
+  v.onloadedmetadata=()=>{v.currentTime=position;v.playbackRate=rate;if(playing)v.play().catch(()=>{})}
+  v.src='/api/first/'+quality.value+'.mp4'
+ }
+ const voice=$('#voiceTrack'),cc=$('#cc')
+ voice.value=prefs.track;cc.value=prefs.captions
+ for(const lang of Object.keys(langs)){
+ let t=document.createElement('track');t.kind='subtitles';t.label=langs[lang];t.srclang=lang;t.src='/api/first/'+lang+'.vtt';v.append(t)
+ }
+ cc.onchange=()=>{pref('captions',cc.value);for(let t of v.textTracks)t.mode=t.language===cc.value?'showing':'disabled'}
+ cc.onchange()
+ v.textTracks.onchange=()=>{let t=Array.from(v.textTracks).find(t=>t.mode==='showing');cc.value=t?.language||'off'}
+ const dub=new Audio();dub.preload='metadata';v.dub=dub
+ const sync=()=>{
+ if(voice.value==='hi'||v.paused||v.seeking){dub.pause();return}
+ if(Math.abs(dub.currentTime-v.currentTime)>.23)dub.currentTime=v.currentTime
+ dub.playbackRate=v.playbackRate
+ if(dub.paused&&!dub.ended)dub.play().catch(e=>{if(e.name==='AbortError'||voice.value==='hi')return;voice.value='hi';voice.onchange();notify(tr('Dub unavailable','ऑडियो उपलब्ध नहीं है'))})
+ }
+ voice.onchange=()=>{dub.pause();pref('track',voice.value);if(voice.value!=='hi')dub.src='/api/first/'+voice.value+'.m4a';v.muted=voice.value!=='hi';if(v.muted)dub.currentTime=v.currentTime;sync()}
+ voice.onchange()
+ v.addEventListener('volumechange',()=>{dub.volume=v.volume;if(!v.muted&&voice.value!=='hi'){voice.value='hi';voice.onchange()}})
+ for(const e of ['play','playing','ratechange','seeked','timeupdate'])v.addEventListener(e,sync)
+ for(const e of ['pause','waiting','seeking','ended'])v.addEventListener(e,()=>dub.pause())
+}
+

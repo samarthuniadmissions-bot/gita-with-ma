@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ma-teaches-geeta.rishika3008.chatgpt.site/sitemap.xml
