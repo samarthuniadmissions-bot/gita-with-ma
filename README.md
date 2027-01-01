@@ -11,8 +11,12 @@ Use Node.js 20 or later. Run `node preview.mjs` from the repository root and ope
 ## Hosted application
 
 - `public/` contains the lesson interface, text, styles, artwork, fonts and search metadata.
-- `node build.mjs` packages the frontend and Worker in `dist/server/index.js`. Local audio and video files are optional and excluded from Git.
-- `server.mjs` serves lesson pages and the media catalogue. The production deployment uses a private object store bound as `BUCKET`, a trusted authentication gateway and server-side teacher authorization. Set `TEACHER_EMAIL` privately when configuring a new deployment. Strip untrusted identity headers at the gateway.
-- The catalogue references existing media objects. Recordings, personal progress, credentials and deployment settings stay outside the repository.
+- `node build.mjs` packages the frontend and Worker in `dist/server/index.js`. The published source’s embedded audio, captions and lightweight first video are included. Hosting identity is not committed.
+- `server.mjs` serves lesson pages and the media catalogue. The production deployment uses a private object store bound as `BUCKET`, a trusted authentication gateway and server-side teacher authorization. Set `TEACHER_EMAIL` and, if the import endpoint is needed, `TRANSFER_TOKEN_SHA256` privately when configuring a new deployment. They are intentionally not committed. Strip untrusted identity headers at the gateway.
+- The catalogue references existing hosted media objects. `MEDIA_MANIFEST.json` records their current public URLs, sizes, object IDs and embedded media hashes. The full-size hosted video objects, personal progress, credentials and deployment settings stay outside Git. The local preview uses the existing live media; a new standalone host needs its own compatible object-store binding and media copy.
 
 The public site is hosted separately. A GitHub commit alone does not deploy a new version.
+
+## Source snapshot
+
+Source imported from published Sites version 16 (commit `0c3fe8998247c6c38c1931d0f1b4ce3a71a5a644`). The website pages, designs, lesson data, founder note and assets are copied as-is. Only the hosting manifest and sensitive authentication configuration are excluded; runtime authorization uses environment bindings. This repository retains the local preview. No rebuild or deployment was performed.

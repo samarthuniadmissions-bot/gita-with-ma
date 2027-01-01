@@ -1,4 +1,4 @@
-const recorded=new Set([33, 34, 1, 11, 10, 39, 37, 38, 36, 9, 35, 0])
+const recorded=new Set([33, 46, 12, 16, 13, 17, 34, 1, 11, 44, 43, 10, 14, 45, 19, 15, 39, 37, 38, 18, 36, 9, 41, 35, 0, 40, 42])
 const NAME="Ma Teaches Geeta"
 const $=s=>document.querySelector(s)
 const paths={Chapters:'M4 4h16v16H4ZM8 4V20M12 9h4M12 13h4',Practice:'M5 7h12l-3-3M19 17H7l3 3M19 8v4M5 16v-4',

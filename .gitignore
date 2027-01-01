@@ -6,3 +6,17 @@ dist/
 *.m4a
 node_modules/
 .DS_Store
+# Media embedded by the published source build
+!/bn.m4a
+!/de.m4a
+!/en.m4a
+!/es.m4a
+!/first.mp4
+!/fr.m4a
+!/gu.m4a
+!/it.m4a
+!/ja.m4a
+!/mr.m4a
+!/pt.m4a
+!/recitation.mp3
+!/ta.m4a

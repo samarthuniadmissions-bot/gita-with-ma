@@ -3,7 +3,6 @@ const assets={}
 for(let file of fs.readdirSync('public'))assets['/'+file]=fs.readFileSync('public/'+file).toString('base64')
 const media={}
 for(let file of ['first.mp4','recitation.mp3','hi.vtt',...['gu','mr','ta','bn','en','fr','es','pt','de','it','ja'].flatMap(x=>[x+'.vtt',x+'.m4a'])]){
- if(!fs.existsSync(file))continue
  const data=fs.readFileSync(file)
  media[file]={size:data.length,chunks:[]}
  for(let pos=0;pos<data.length;pos+=49152)media[file].chunks.push(data.subarray(pos,pos+49152).toString('base64'))
