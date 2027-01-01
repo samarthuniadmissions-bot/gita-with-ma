@@ -17,3 +17,5 @@ Bengali: bn_IN-rasa_female-medium, AI4Bharat Rasa (CC BY 4.0), https://huggingfa
 Japanese: ja_JP-kokoro-medium, Kokoro Speech Dataset (CC0), https://github.com/kaiidams/Kokoro-Speech-Dataset
 
 Dataset and model attribution does not alter the rights in the original lesson videos or founder's content.
+
+For reviews from shloka 1.6 onwards: target-language drafts were prepared locally using AI4Bharat IndicTrans2 (Gala et al., TMLR 2023, MIT; https://github.com/AI4Bharat/IndicTrans2) and University of Helsinki OPUS-MT (Tiedemann & Thottingal, EAMT 2020; https://github.com/Helsinki-NLP/Opus-MT; checkpoint licenses Apache-2.0 / CC BY 4.0). Aligned Hindi and English cues, proper names, and target-language corrections were reviewed against the actual lesson. The original recording by Maa supplies the Sanskrit recitation within these newer dubs; the translated explanation uses generic synthetic Piper voices.
