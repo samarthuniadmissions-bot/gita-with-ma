@@ -68,40 +68,58 @@ function say(el,text,full=false){
 function playVerse(i){let b=$('.playVerse');if(active===b)return stopSpeech();say(b,verses[i][2],true)}
 function changeSpeed(){document.querySelectorAll('select[onchange*="changeSpeed"]').forEach(s=>s.value=prefs.speed);if(clip)clip.playbackRate=prefs.speed;else if(active?.classList.contains('playVerse'))say(active,verses[+active.dataset.id][2],true)}
 function movieSpeed(){let v=$('video');if(v)v.playbackRate=prefs.movie;document.querySelectorAll('select[onchange*="movieSpeed"]').forEach(s=>s.value=prefs.movie)}
-function movieControls(v,first){
+function movieControls(v,first,lessonIndex){
  const langs={hi:'हिन्दी',en:'English',gu:'ગુજરાતી',mr:'मराठी',bn:'বাংলা',ta:'தமிழ்',es:'Español',pt:'Português (Brasil)',de:'Deutsch',fr:'Français',it:'Italiano',ja:'日本語'}
- const options=audio=>Object.entries(langs).map(([code,name])=>`<option value="${code}">${name}${audio?' · '+(code==='hi'?tr('Ma','मा'):tr('AI dub','एआई डब')):''}</option>`).join('')
+ const all=Object.keys(langs),base=first?'/api/first/':'/api/video/'+lessonIndex+'/tracks/'
  const controls=document.createElement('div');controls.className='movieControls'
- controls.innerHTML=`<div>${tr('Speed','गति')} ${speeds('movie','movieSpeed()')}</div>`+(first?`<div>${tr('Audio','आवाज़')} <select aria-label="Video audio" id="voiceTrack">${options(true)}</select></div><div>${tr('Subtitles','उपशीर्षक')} <select aria-label="Subtitles" id="cc"><option value="off">${tr('Off','बंद')}</option>${options(false)}</select></div>`:'')
- if(first)controls.insertAdjacentHTML("afterbegin",'<select aria-label="Playback quality" id="resolution"><option value="full">Full HD · 1080p</option><option value="lite">Data saver</option></select>');v.after(controls);v.playbackRate=prefs.movie
+ const optionHtml=(available,isAudio)=>all.map(code=>`<option value="${code}" ${available.includes(code)?'':'disabled'}>${langs[code]}${isAudio?(code==='hi'?' · '+tr('Ma (original)','मा (मूल आवाज़)'):' · '+tr('AI dub','एआई डब')):''}${available.includes(code)?'':' · '+tr('Not available yet','अभी उपलब्ध नहीं')}</option>`).join('')
+ controls.innerHTML=`<div class="seekControls"><button type="button" class="seekButton" data-skip="-10" aria-label="Back 10 seconds">↶ 10s</button><button type="button" class="seekButton" data-skip="10" aria-label="Forward 10 seconds">10s ↷</button></div><div>${tr('Speed','गति')} ${speeds('movie','movieSpeed()')}</div><div>${tr('Audio','आवाज़')} <select aria-label="Video audio" class="voiceTrack"></select></div><div>${tr('Subtitles','उपशीर्षक')} <select aria-label="Subtitles" class="ccTrack"></select></div><p class="trackStatus" role="status"></p>`
+ if(first)controls.insertAdjacentHTML('afterbegin','<div><select aria-label="Playback quality" class="resolution"><option value="full">Full HD · 1080p</option><option value="lite">Data saver</option></select></div>')
+ v.after(controls);v.playbackRate=prefs.movie
+ controls.querySelectorAll('[data-skip]').forEach(btn=>btn.onclick=()=>{if(Number.isFinite(v.duration))v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+Number(btn.dataset.skip)));else v.load()})
  v.addEventListener('play',stopSpeech)
- if(!first)return
- const quality=$('#resolution')
- quality.onchange=()=>{
-  const position=v.currentTime,playing=!v.paused,rate=v.playbackRate
-  v.pause()
-  v.onloadedmetadata=()=>{v.currentTime=position;v.playbackRate=rate;if(playing)v.play().catch(()=>{})}
-  v.src='/api/first/'+quality.value+'.mp4'
+ if(first){
+  const quality=controls.querySelector('.resolution')
+  quality.onchange=()=>{const pos=v.currentTime,playing=!v.paused,rate=v.playbackRate;v.pause();v.onloadedmetadata=()=>{v.currentTime=Math.min(pos,v.duration);v.playbackRate=rate;if(playing)v.play().catch(()=>{})};v.src='/api/first/'+quality.value+'.mp4'}
  }
- const voice=$('#voiceTrack'),cc=$('#cc')
- voice.value=prefs.track;cc.value=prefs.captions
- for(const lang of Object.keys(langs)){
- let t=document.createElement('track');t.kind='subtitles';t.label=langs[lang];t.srclang=lang;t.src='/api/first/'+lang+'.vtt';v.append(t)
- }
- cc.onchange=()=>{pref('captions',cc.value);for(let t of v.textTracks)t.mode=t.language===cc.value?'showing':'disabled'}
- cc.onchange()
- v.textTracks.onchange=()=>{let t=Array.from(v.textTracks).find(t=>t.mode==='showing');cc.value=t?.language||'off'}
- const dub=new Audio();dub.preload='metadata';v.dub=dub
+ const voice=controls.querySelector('.voiceTrack'),cc=controls.querySelector('.ccTrack'),status=controls.querySelector('.trackStatus')
+ const dub=new Audio();dub.preload='none';v.dub=dub
  const sync=()=>{
- if(voice.value==='hi'||v.paused||v.seeking){dub.pause();return}
- if(Math.abs(dub.currentTime-v.currentTime)>.23)dub.currentTime=v.currentTime
- dub.playbackRate=v.playbackRate
- if(dub.paused&&!dub.ended)dub.play().catch(e=>{if(e.name==='AbortError'||voice.value==='hi')return;voice.value='hi';voice.onchange();notify(tr('Dub unavailable','ऑडियो उपलब्ध नहीं है'))})
+  if(voice.value==='hi'||v.paused||v.seeking||!voice.value){dub.pause();return}
+  if(Math.abs(dub.currentTime-v.currentTime)>.23)try{dub.currentTime=v.currentTime}catch{}
+  dub.playbackRate=v.playbackRate
+  if(dub.paused&&!dub.ended)dub.play().catch(e=>{if(e.name==='AbortError'||voice.value==='hi')return;voice.value='hi';changeVoice(false);notify(tr('Dub unavailable','ऑडियो उपलब्ध नहीं है'))})
  }
- voice.onchange=()=>{dub.pause();pref('track',voice.value);if(voice.value!=='hi')dub.src='/api/first/'+voice.value+'.m4a';v.muted=voice.value!=='hi';if(v.muted)dub.currentTime=v.currentTime;sync()}
- voice.onchange()
- v.addEventListener('volumechange',()=>{dub.volume=v.volume;if(!v.muted&&voice.value!=='hi'){voice.value='hi';voice.onchange()}})
+ function changeVoice(persist=true){
+  dub.pause();if(persist)pref('track',voice.value)
+  if(voice.value!=='hi'){const next=base+voice.value+'.m4a';if(dub.getAttribute('src')!==next)dub.src=next;v.muted=true;try{dub.currentTime=v.currentTime}catch{}}
+  else {v.muted=false}
+  sync()
+ }
+ function changeCaptions(persist=true){
+  if(persist)pref('captions',cc.value)
+  for(let t of v.textTracks)t.mode=t.language===cc.value?'showing':'disabled'
+ }
+ voice.onchange=()=>changeVoice();cc.onchange=()=>changeCaptions()
+ v.textTracks.onchange=()=>{let t=Array.from(v.textTracks).find(t=>t.mode==='showing');if(t?.language&&Array.from(cc.options).some(o=>!o.disabled&&o.value===t.language))cc.value=t.language}
+ v.addEventListener('volumechange',()=>{dub.volume=v.volume;if(!v.muted&&voice.value!=='hi'){voice.value='hi';changeVoice(false)}})
  for(const e of ['play','playing','ratechange','seeked','timeupdate'])v.addEventListener(e,sync)
  for(const e of ['pause','waiting','seeking','ended'])v.addEventListener(e,()=>dub.pause())
+ function setTracks(audio,captions){
+  if(!v.isConnected)return;
+  const actualAudio=['hi',...audio.filter(x=>x!=='hi'&&all.includes(x))],actualCaptions=captions.filter(x=>all.includes(x))
+  voice.innerHTML=optionHtml(actualAudio,true)
+  cc.innerHTML=`<option value="off">${tr('Off','बंद')}</option>`+optionHtml(actualCaptions,false)
+  voice.value=actualAudio.includes(prefs.track)?prefs.track:'hi'
+  cc.value=actualCaptions.includes(prefs.captions)?prefs.captions:'off'
+  for(const lang of actualCaptions){let t=document.createElement('track');t.kind='subtitles';t.label=langs[lang];t.srclang=lang;t.src=base+lang+'.vtt';v.append(t)}
+  status.textContent=actualAudio.length===all.length&&actualCaptions.length===all.length?'':tr('Only verified audio and subtitle tracks are enabled. Other languages are not yet available for this lesson.','केवल सत्यापित ऑडियो और उपशीर्षक चालू हैं। इस पाठ के लिए अन्य भाषाएँ अभी उपलब्ध नहीं हैं।')
+  changeVoice(false);changeCaptions(false)
+ }
+ if(first)setTracks(all.filter(x=>x!=='hi'),all)
+ else{
+  setTracks([],[])
+  // A newly published track appears automatically; unavailable languages remain disabled.
+  fetch('/api/video/'+lessonIndex+'/tracks',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(x=>{if(x&&v.isConnected)setTracks(x.audio||[],x.subtitles||[])}).catch(()=>{})
+ }
 }
-

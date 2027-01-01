@@ -1,7 +1,7 @@
 {
-  "published_source_commit": "0c3fe8998247c6c38c1931d0f1b4ce3a71a5a644",
+  "published_source_commit": "ee239fff6dbd67c2a05ceac368a3992943969584",
   "published_site": "https://ma-teaches-geeta.rishika3008.chatgpt.site",
-  "hosted_media_note": "These public routes identify video objects served from the existing hosted site; the object bytes are not committed here. A new standalone deployment needs a separately authorized copy of these media and compatible object-storage bindings.",
+  "hosted_media_note": "These routes reference the existing hosted video objects, governed by the three-guest-video allowance and free sign-in. The alternative take of 1.1 is no longer offered; its original object is retained on the host. Full-size bytes are not committed. A separate deployment needs a compatible object store and media copy.",
   "hosted_media": [
     {
       "path": "/api/first/first.mp4",
@@ -25,14 +25,6 @@
       "label": "1.2",
       "size_bytes": 191140795,
       "object_id": "e8df906ff5c8a3247c898c0a2046d51def2640d8e2af6f49089694282edab1f6",
-      "chunk_bytes": 2097152
-    },
-    {
-      "path": "/api/special/take",
-      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/special/take",
-      "label": "take",
-      "size_bytes": 143007204,
-      "object_id": "90e5c3ada0c5ca8fedc3c3c658bd2bdbb35ef562372a0399b6d9456474daf1b5",
       "chunk_bytes": 2097152
     },
     {

@@ -2,7 +2,17 @@ const catalogue={"/api/video/46": {"id": "a8c06cc3cbbe32e0dcdedd47227eb24320547a
 const clip34={"id": "03ffaf00e3f0b6a56b5f0d29263d028f16360652aefabe0513cd54d7285a42eb", "size": 60509735, "chunk": 2097152}
 const second={"id": "f57c96bd2e9d75fce4ec8ea6ab8e6aecec3e835536d68ec7648430bf06377d65", "size": 65549078, "chunk": 2097152}
 const original={"id": "c0ec5929ddf0d5bc5eedaebdedc6b2cc0250e7c21d4adc122a73723f6cc81a06", "size": 71810147, "chunk": 2097152}
-export default {async fetch(req,env){
+// Add only genuinely translated and time-aligned tracks here after verification.
+// Entry shape: { "lessonIndex": { audio: { en:{id,size,chunk} }, subtitles: { en:{id,size,chunk} } } }.
+// Assets use the same existing authenticated content-addressed object import as the lesson videos.
+const lessonTrackCatalogue={};
+const trackLanguages=new Set(['hi','en','gu','mr','bn','ta','es','pt','de','fr','it','ja']);
+function lessonTrack(path){
+ const m=/^\/api\/video\/(\d{1,3})\/tracks(?:\/([a-z]{2})\.(m4a|vtt))?$/.exec(path);
+ if(!m||Number(m[1])>700||String(Number(m[1]))!==m[1]||(m[2]&&!trackLanguages.has(m[2])))return null;
+ return {index:m[1],lang:m[2],ext:m[3]};
+}
+async function handle(req,env){
 const url=new URL(req.url), path=url.pathname, head=req.method==='HEAD', write=req.method==='PUT'
 const error=status=>new Response(null,{status})
 if(path.startsWith('/bhagavad-gita/')&&path!=='/bhagavad-gita/1/1'){
@@ -16,7 +26,7 @@ if(path.startsWith('/bhagavad-gita/')&&path!=='/bhagavad-gita/1/1'){
  const canonical='https://ma-teaches-geeta.rishika3008.chatgpt.site'+path
  const video=catalogue['/api/video/'+i]||i===33?'<video controls playsinline preload="none" src="/api/video/'+i+'"></video>':''
  const links=[i-1,i+1].filter(k=>list[k]).map(k=>'<a href="'+route(list[k])+'">Shloka '+list[k][0]+'.'+list[k][1]+'</a>').join(' · ')
- const page=decode('/index.html').replace(/<title>.*?<\/title>/,'<title>'+title+'</title>').replace(/<link rel="canonical".*?>/,'<link rel="canonical" href="'+canonical+'">').replace(/<meta property="og:[^>]+>/g,'').replace(/<meta name="description".*?>/,'<meta name="description" content="'+escape(meaning.slice(0,155))+'">').replace(/<main>.*?<\/main>/s,'<main><article class="wrap narrow"><h1>'+title+'</h1><p lang="sa">'+escape(sa).replaceAll('\n','<br>')+'</p><p>'+escape(meaning)+'</p>'+video+'<nav>'+links+'</nav></article></main>')
+ const page=decode('/index.html').replace(/<title>.*?<\/title>/,'<title>'+title+'</title>').replace(/<link rel="canonical".*?>/,'<link rel="canonical" href="'+canonical+'">').replace(/<meta property="og:[^>]+>/g,'').replace(/<meta name="description".*?>/,'<meta name="description" content="'+escape(meaning.slice(0,155))+'">').replace(/<footer id="founder">.*?<\/footer>/s,'').replace(/<main>.*?<\/main>/s,'<main><article class="wrap narrow"><h1>'+title+'</h1><p lang="sa">'+escape(sa).replaceAll('\n','<br>')+'</p><p>'+escape(meaning)+'</p>'+video+'<nav>'+links+'</nav></article></main>')
  return new Response(head?null:page,{headers:{'Content-Type':'text/html; charset=utf-8'}})
 }
 if(!path.startsWith('/api/')){
@@ -26,6 +36,19 @@ let type={svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',txt:'text/plain',
 return new Response(head?null:Uint8Array.from(atob(assets[file]),x=>x.charCodeAt(0)),{headers:{'Content-Type':type,'Cache-Control':'private, max-age=0, must-revalidate'}})
 }
 let id=req.headers.get('oai-authenticated-user-id'),b=env.BUCKET
+if(head||req.method==='GET'){
+ const t=lessonTrack(path);
+ if(t){
+  const entry=lessonTrackCatalogue[t.index]||{};
+  if(!t.lang){
+   const meta=JSON.stringify({audio:Object.keys(entry.audio||{}),subtitles:Object.keys(entry.subtitles||{})});
+   return new Response(head?null:meta,{headers:{'Content-Type':'application/json','Cache-Control':'private, no-store'}});
+  }
+  const file=(t.ext==='m4a'?entry.audio:entry.subtitles)?.[t.lang];
+  if(!file)return error(404);
+  return enhanced(req,b,file,t.ext==='m4a'?'audio/mp4':'text/vtt; charset=utf-8');
+ }
+}
 
 if(write&&path.startsWith('/api/import/')){
  const digest=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('')
@@ -45,7 +68,7 @@ if(head||req.method==='GET'){
  if(path==='/api/first/lite.mp4')return serve('first.mp4',req)
  if(path.startsWith('/api/first/')&&Object.hasOwn(media,path.slice(11)))return serve(path.slice(11),req)
 }
-if(!id)return error(401)
+if(!id&&(!((head||req.method==='GET')&&/^\/api\/video\/\d{1,3}$/.test(path))))return error(401)
 if(write&&req.headers.get('origin')!==url.origin)return error(403)
 if(!write&&req.method!=='GET'&&!head)return error(405)
 const teacher=Boolean(env.TEACHER_EMAIL)&&req.headers.get('oai-authenticated-user-email')?.toLowerCase()===env.TEACHER_EMAIL.toLowerCase()
@@ -84,11 +107,11 @@ headers.set('Content-Length',String(length))
 return new Response(obj.body,{status:206,headers})
 }
 return new Response(head?null:obj.body,{headers})
-}}
+}
 
 function serve(file,req){
  const {size,chunks}=media[file]
- const headers=new Headers({'Content-Type':file.endsWith('mp4')?'video/mp4':file.endsWith('m4a')?'audio/mp4':file.endsWith('vtt')?'text/vtt; charset=utf-8':'audio/mpeg','Accept-Ranges':'bytes','Cache-Control':'private, no-store','X-Lesson':source.label==='1.1'||source===original?'first':source===second||source.label==='1.2'?'second':source.label||'1.34'})
+ const headers=new Headers({'Content-Type':file.endsWith('mp4')?'video/mp4':file.endsWith('m4a')?'audio/mp4':file.endsWith('vtt')?'text/vtt; charset=utf-8':'audio/mpeg','Accept-Ranges':'bytes','Cache-Control':'private, no-store','X-Lesson':'first'})
  const head=req.method==='HEAD'
  const range=!head&&/^bytes=(\d*)-(\d*)$/.exec(req.headers.get('Range')||'')
  let a=0,z=size-1
@@ -107,11 +130,11 @@ function serve(file,req){
  }
  return new Response(result,{status:range?206:200,headers})
 }
-async function enhanced(req,b,source=original){
+async function enhanced(req,b,source=original,contentType='video/mp4'){
  const head=req.method==='HEAD',size=source.size,chunk=source.chunk
  const range=!head&&/^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range')||'')
  let a=0,z=size-1
- const headers=new Headers({'Content-Type':'video/mp4','Accept-Ranges':'bytes','Cache-Control':'public,max-age=1800','X-Lesson':source.label==='1.1'||source===original?'first':source===second||source.label==='1.2'?'second':source.label||'1.34','ETag':'"'+source.id+'"'})
+ const headers=new Headers({'Content-Type':contentType,'Accept-Ranges':'bytes','Cache-Control':'private, no-store','X-Lesson':source.label==='1.1'||source===original?'first':source===second||source.label==='1.2'?'second':source.label||'1.34','ETag':'"'+source.id+'"'})
  if(range){
  if(range[1]){a=Number(range[1]);if(range[2])z=Math.min(z,+range[2])}
  else a=Math.max(0,size-Number(range[2]))
@@ -131,3 +154,70 @@ async function enhanced(req,b,source=original){
  }})
  return new Response(stream,{status:range?206:200,headers})
 }
+
+
+const GUEST_VIDEO_LIMIT=3;
+const GUEST_COOKIE='gita_guest_v1';
+function guestCookie(req){
+ const cookie=req.headers.get('cookie')||'';
+ return new RegExp('(?:^|;\\s*)'+GUEST_COOKIE+'=([a-f0-9]{32})(?:;|$)').exec(cookie)?.[1]||null;
+}
+function randomGuest(){
+ return Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+}
+async function availableLesson(path,b){
+ if(/^\/api\/first\/(?:full|first|lite)\.mp4$/.test(path))return '0';
+ if(path==='/api/second/full.mp4')return '1';
+ const m=/^\/api\/video\/(\d{1,3})$/.exec(path);
+ if(!m)return null;
+ const n=Number(m[1]);if(n>700||String(n)!==m[1])return null;
+ if(Object.hasOwn(catalogue,path)||n===0||n===1||n===33)return String(n);
+ if(await b.head('video/'+n))return String(n);
+ return null;
+}
+async function allowGuest(b,token,lesson,consume){
+ const key='visitor-watch-v1/'+token;
+ for(let attempt=0;attempt<6;attempt++){
+  const prior=await b.get(key);
+  const data=prior?await prior.json():{lessons:[]};
+  const list=Array.isArray(data.lessons)?[...new Set(data.lessons.map(String))]:[];
+  if(list.includes(lesson))return {allowed:true,remaining:Math.max(0,GUEST_VIDEO_LIMIT-list.length)};
+  if(list.length>=GUEST_VIDEO_LIMIT)return {allowed:false,remaining:0};
+  if(!consume)return {allowed:true,remaining:GUEST_VIDEO_LIMIT-list.length};
+  const next={lessons:[...list,lesson]};
+  const onlyIf=prior?{etagMatches:prior.etag}:{etagDoesNotMatch:'*'};
+  if(await b.put(key,JSON.stringify(next),{onlyIf,httpMetadata:{contentType:'application/json'}})){
+   return {allowed:true,remaining:GUEST_VIDEO_LIMIT-next.lessons.length};
+  }
+ }
+ throw Error('Guest allowance update conflicted');
+}
+function withGateHeaders(response,token,isNew,remaining){
+ const headers=new Headers(response.headers);
+ headers.set('Cache-Control','private, no-store');headers.set('Vary','Cookie');
+ if(remaining!==null)headers.set('X-Guest-Videos-Remaining',String(remaining));
+ if(isNew)headers.append('Set-Cookie',GUEST_COOKIE+'='+token+'; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax');
+ return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
+}
+export default {async fetch(req,env){
+ const path=new URL(req.url).pathname;
+ if(path==='/api/special/take')return new Response(null,{status:404,headers:{'Cache-Control':'private, no-store'}});
+ if(req.method!=='GET'&&req.method!=='HEAD')return handle(req,env);
+ if(req.headers.get('oai-authenticated-user-id'))return handle(req,env);
+ // Text pages, crawlers, images, recitation and captions are not counted.
+ // /api/first/*.m4a is the existing optional audio track of lesson 1.1, not an additional video.
+ const track=lessonTrack(path);
+ const mediaPath=track?.ext==='m4a'?'/api/video/'+track.index:path;
+ if(track?.ext==='m4a'&&!lessonTrackCatalogue[track.index]?.audio?.[track.lang])return new Response(null,{status:404});
+ if(!/^\/api\/(?:video\/\d{1,3}|first\/(?:full|first|lite)\.mp4|second\/full\.mp4)$/.test(mediaPath))return handle(req,env);
+ try{
+  const lesson=await availableLesson(mediaPath,env.BUCKET);
+  if(lesson===null)return new Response(null,{status:404,headers:{'Cache-Control':'private, no-store'}});
+  const prior=guestCookie(req),token=prior||randomGuest();
+  const limit=await allowGuest(env.BUCKET,token,lesson,req.method==='GET');
+  if(!limit.allowed)return withGateHeaders(new Response(null,{status:401}),token,!prior,0);
+  return withGateHeaders(await handle(req,env),token,!prior,limit.remaining);
+ }catch{
+  return new Response(null,{status:503,headers:{'Cache-Control':'private, no-store','Retry-After':'5'}});
+ }
+}}

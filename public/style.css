@@ -61,3 +61,24 @@ header{background:#fffef9;border-width:1px}header .brand{font:normal 23px/1.1 Lo
 #founder{max-width:640px;margin:1.5rem auto 0;padding:1.5rem 1.5rem 7rem;border-top:1px solid var(--line);text-align:center;color:#425c4e;font-size:15px;line-height:1.65}
 #founder h2{font:italic 21px Lora,serif;color:var(--rust);margin:0 0 .6rem}
 #founder p{margin:0}
+
+/* Clear Sanskrit verse typography on the learning path. */
+#founder[hidden]{display:none!important}
+.readList .entry{display:grid;grid-template-columns:3rem minmax(0,1fr) 2rem;align-items:start;gap:clamp(10px,2vw,20px);padding:20px}
+.readList .entry-number{display:flex;flex-direction:column;align-items:center;gap:5px;color:#996134;justify-self:center;padding:4px 0;font:16px/1.4 Lora,serif;font-variant-numeric:tabular-nums}
+.readList .entry-number svg{width:18px;color:#387454}
+.readList .entry-body{min-width:0}
+.readList .entry-verse,.thought [lang=sa]{white-space:pre-line;overflow-wrap:normal;word-break:normal;line-height:1.85}
+.readList .entry-verse{font:19px/1.85 Hindi,sans-serif;color:#233e31}
+.readList .entry-label{display:block;margin-top:8px;color:#557264;font-size:13px;line-height:1.4}
+.readList .entry-action{align-self:center;justify-self:center;color:#718579}
+.readList .entry-action svg{width:24px;height:24px}
+.watchGate{padding:16px;max-width:520px;margin:auto;text-align:center}
+.watchGate .btn{display:inline-flex;align-items:center;justify-content:center;margin-top:12px}
+@media(max-width:540px){.readList .entry{grid-template-columns:2.45rem minmax(0,1fr) 1.5rem;gap:10px;padding:16px 12px}.readList .entry-verse{font-size:17px;line-height:1.8}.readList .entry-number{font-size:14px}.readList .entry-action svg{width:20px;height:20px}}
+
+.movieControls .seekControls{display:flex;gap:8px;flex-wrap:nowrap}
+.movieControls .seekButton{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:7px 12px;background:#fffefa;color:#275946;font-size:14px;font-weight:700}
+.movieControls .seekButton:hover{background:#e7efe6}
+.movieControls .trackStatus{flex-basis:100%;font-weight:400;font-size:13px;color:#617374;text-align:left;margin:2px 0}
+.movieControls select{max-width:min(100%,240px)}

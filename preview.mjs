@@ -6,7 +6,7 @@ const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=
 createServer((req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname
  if(path==='/api/state'){res.writeHead(401);return res.end()}
- if(/^\/api\/(video\/\d+|special\/(summary|take)|first\/[a-z0-9.]+|second\/full.mp4)$/.test(path)){
+ if(/^\/api\/(video\/\d+(?:\/tracks(?:\/[a-z]{2}\.(?:vtt|m4a))?)?|special\/summary|first\/[a-z0-9.]+|second\/full.mp4)$/.test(path)){
   res.writeHead(307,{Location:'https://ma-teaches-geeta.rishika3008.chatgpt.site'+path});return res.end()
  }
  const name=path==='/'||/^\/bhagavad-gita\/\d+\/\d+$/.test(path)?'index.html':path.slice(1)
