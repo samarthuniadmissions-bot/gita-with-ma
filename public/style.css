@@ -156,3 +156,15 @@ header{background:#fffdf7}
 #founder .letter-signature span{font-size:13px;color:#776b54}
 @media(prefers-reduced-motion:no-preference){.home-welcome,.maa-story{animation:maa-rise 460ms ease both}.unit::after{animation-duration:1100ms;opacity:.35}}
 @media(max-width:825px){.layout{padding-top:15px}.home-welcome{margin-bottom:19px;padding-bottom:18px}.home-welcome h1{font-size:30px}.home-welcome p{font-size:15px}.film{margin-top:24px}.unit{padding:19px}.maa-story{grid-template-columns:1fr}.maa-story figure{max-width:360px;margin:auto}#founder{padding:25px 6% 5rem}.readList .entry{padding-block:17px}}
+
+/* A friendly on-ramp for readers who do not know Devanagari or Hindi. */
+.beginner-welcome{font-size:15px!important;max-width:42em!important;color:#68583c!important}
+.entry-roman{font:15px/1.6 Lora,serif;color:#4c6556;margin:6px 0 0;overflow-wrap:anywhere}
+.script-picker{display:flex;align-items:center;gap:16px;justify-content:space-between;margin:0 0 24px;padding:12px 15px;background:#f5f1e7;border-left:2px solid #a97645}
+.script-picker p{font-size:14px;line-height:1.55;margin:3px 0 0;color:#525a4d}
+.script-picker strong{font:400 17px/1.4 Lora,serif}
+.script-picker select{font:inherit;max-width:160px;min-height:40px;padding:8px;border:1px solid #c5c9b7;border-radius:7px;color:#2b5747;background:#fffcf3}
+.readingLines .linePair [lang=sa-Latn]{font:400 clamp(16px,1.65vw,20px)/1.7 Lora,serif;color:#425d50;margin-top:6px}
+.readingLines[data-script=roman] [lang=sa],.readingLines[data-script=sanskrit] [lang=sa-Latn]{display:none}
+.readingLines[data-script=roman] .linePair [lang=sa-Latn]{font-size:clamp(20px,2.2vw,27px);line-height:1.75;color:#274c3e}
+@media(max-width:540px){.script-picker{align-items:flex-start;flex-direction:column;gap:10px}.script-picker select{max-width:100%;width:100%}.entry-roman{font-size:14px}}

@@ -1,4 +1,4 @@
-const prefs={lang:'en',words:true,speed:1,movie:1,track:'hi',captions:'off',...JSON.parse(localStorage.getItem('ma-settings')||'{}')}
+const prefs={lang:'en',script:'both',words:true,speed:1,movie:1,track:'hi',captions:'off',...JSON.parse(localStorage.getItem('ma-settings')||'{}')}
 const pref=(key,val)=>{prefs[key]=val;localStorage.setItem('ma-settings',JSON.stringify(prefs))}
 const tr=(en,hi)=>prefs.lang==='hi'?hi:en
 const speeds=(k,fn)=>`<select aria-label="${k=='speed'?tr('Recitation speed','पाठ की गति'):tr('Video speed','वीडियो की गति')}" onchange="pref('${k}',+this.value);${fn}">${[.5,.75,1,1.25,1.5,2].map(n=>`<option value="${n}" ${prefs[k]==n?'selected':''}>${n}×</option>`).join('')}</select>`
@@ -6,14 +6,18 @@ function settings(){
  const d=$('dialog')
  d.innerHTML=`<div class="pad settings"><button aria-label="Close" onclick="this.closest('dialog').close()">${icon('close')}</button><h2>${tr('Settings','सेटिंग्स')}</h2>
  <div class="row">Language · भाषा<select aria-label="Language" onchange="pref('lang',this.value);render();settings()"><option value="en">English</option><option value="hi" ${prefs.lang=='hi'?'selected':''}>हिन्दी</option></select></div>
+ <div class="row">${tr('Reading script','पढ़ने की लिपि')}${scriptSelect("pref('script',this.value);render();settings()")}</div>
  <div class="row">${tr('Word audio','शब्द सुनें')}<input type="checkbox" aria-label="Word audio" ${prefs.words?'checked':''} onchange="switchWords(this.checked)"></div>
  <div class="row">${tr('Shloka speed','श्लोक की गति')}${speeds('speed','changeSpeed()')}</div>
  <div class="row">${tr('Video speed','वीडियो की गति')}${speeds('movie','movieSpeed()')}</div>
- <p class="muted">${tr('Tap Sanskrit words to hear them using your device’s Sanskrit or Hindi voice. Some devices need a Hindi voice installed.','शब्द सुनने के लिए उन पर टैप करें। कुछ उपकरणों में हिन्दी की आवाज़ इंस्टॉल करनी होगी।')}</p></div>`
+ <p class="muted">${tr('The Listen button reads the complete Sanskrit shloka. Every written shloka has a dedicated Sanskrit synthetic voice. Tap individual words for device audio.','सुनें बटन पूरा संस्कृत श्लोक पढ़ता है। हर लिखित श्लोक में विशेष कृत्रिम संस्कृत आवाज़ है।')}</p><p><a class="link" href="/sanskrit-recitation-credits.txt" target="_blank" rel="noopener">${tr('Synthetic Sanskrit voice credits','कृत्रिम संस्कृत आवाज़ का श्रेय')}</a></p></div>`
  d.showModal()
 }
-function listenBar(i){return `<div class="listen"><button class="playVerse" onclick="playVerse(${i})" data-id="${i}">${icon('play')}${tr('Listen','सुनें')}</button>${speeds('speed','changeSpeed()')}<button id="wordToggle" aria-pressed="${prefs.words}" onclick="switchWords(!prefs.words)">${wordLabel()}</button></div><div class="audioHint" role="status">${hint(i)}</div>`}
-function hint(i){return (!i?tr('Synthetic reading','कृत्रिम वाचन'):tr('Device voice','डिवाइस की आवाज़'))+' · '+(prefs.words?tr('Tap a word to hear it','शब्द सुनने के लिए टैप करें'):tr('Word audio off','शब्दों की आवाज़ बंद है'))}
+function scriptSelect(onchange="setReadingScript(this.value)"){return `<select aria-label="Reading script" onchange="${onchange}">${[['both',tr('Both scripts','दोनों लिपियाँ')],['roman',tr('Roman letters','रोमन अक्षर')],['sanskrit',tr('Devanagari','देवनागरी')]].map(([k,label])=>`<option value="${k}" ${prefs.script===k?'selected':''}>${label}</option>`).join('')}</select>`}
+function setReadingScript(v){pref('script',v);const lines=$('.readingLines');if(lines)lines.dataset.script=v;document.querySelectorAll('.script-picker select').forEach(el=>el.value=v)}
+function scriptControls(){return `<div class="script-picker"><div><strong>${tr('Read at your own pace','अपनी गति से पढ़ें')}</strong><p>${tr('You do not need to read Devanagari. Roman letters show how to say the Sanskrit; English explains what it means.','देवनागरी पढ़ना ज़रूरी नहीं है। रोमन अक्षर संस्कृत का उच्चारण दिखाते हैं; हिंदी में अर्थ दिया गया है।')}</p></div>${scriptSelect()}</div>`}
+function listenBar(i){return `<div class="listen"><button class="playVerse" onclick="playVerse(${i})" data-id="${i}">${icon('play')}${tr('Listen to shloka','श्लोक सुनें')}</button>${speeds('speed','changeSpeed()')}<button id="wordToggle" aria-pressed="${prefs.words}" onclick="switchWords(!prefs.words)">${wordLabel()}</button></div><div class="audioHint" role="status">${hint(i)}</div>`}
+function hint(i){return tr('Synthetic Sanskrit recitation','कृत्रिम संस्कृत पाठ')+' · '+(prefs.words?tr('Tap a word to hear it','शब्द सुनने के लिए टैप करें'):tr('Word audio off','शब्दों की आवाज़ बंद है'))}
 function wordLabel(){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h4l5-5v16l-5-5H3Z M${prefs.words?'15 8q4 4 0 8M18 5q7 7 0 14':'15 9l7 7M22 9l-7 7'}"/></svg>`+tr('Words','शब्द')+' · '+(prefs.words?tr('On','चालू'):tr('Off','बंद'))}
 function switchWords(on){
  pref('words',on);stopSpeech()
@@ -41,7 +45,7 @@ function stopSpeech(){
  window.speechSynthesis?.cancel()
  if(active){active.classList.remove('speaking');active=null}
  const b=$('.playVerse')
- if(b){b.innerHTML=icon('play')+tr('Listen','सुनें');$('.audioHint').textContent=hint(+b.dataset.id)}
+ if(b){b.innerHTML=icon('play')+tr('Listen to shloka','श्लोक सुनें');$('.audioHint').textContent=hint(+b.dataset.id)}
 }
 function say(el,text,full=false){
  if(!full&&!prefs.words)return
@@ -61,8 +65,12 @@ function say(el,text,full=false){
  if(voice)u.voice=voice
  u.lang=voice?.lang||'hi-IN';u.rate=.84*prefs.speed;u.onend=end;u.onerror=failed;synth.speak(u)
  }
- if(full&&el.dataset.id==='0'){
- clip=new Audio('/api/first/recitation.mp3');clip.playbackRate=prefs.speed;clip.onended=end;clip.play().catch(()=>{if(serial===id){clip=null;$('.audioHint').textContent=tr('Device voice','डिवाइस की आवाज़');speak()}})
+ if(full){
+  let fallbackUsed=false
+  const fallback=()=>{if(serial!==id||fallbackUsed)return;fallbackUsed=true;if(clip){clip.pause();clip=null}$('.audioHint').textContent=tr('Using device voice because the recording could not load','रिकॉर्डिंग लोड नहीं हुई; डिवाइस की आवाज़');speak()}
+  const verseIndex=Number(el.dataset.id);clip=new Audio(verseIndex===0?'/api/first/recitation.mp3':verseIndex<47?'/api/pronunciation/1-'+(verseIndex+1)+'.mp3':'/api/recitation/'+verseIndex+'.mp3')
+  clip.playbackRate=prefs.speed;clip.onended=end;clip.onerror=fallback
+  clip.play().catch(fallback)
  }else speak()
 }
 function playVerse(i){let b=$('.playVerse');if(active===b)return stopSpeech();say(b,verses[i][2],true)}

@@ -1,0 +1,34 @@
+Saarthi — a study companion for Maa Teaches Geeta
+================================================
+Saarthi uses the original website's Bhagavad Gita lesson sources, including the
+Sanskrit verses, attributed translations, word meanings and nearby verses.
+Instant study notes are excerpts of those sources, not AI-generated answers.
+
+Optional AI runs in your browser, without a paid API or a server model key.
+Where the browser's on-device LanguageModel API is already available, Saarthi
+uses it in automatic mode. Otherwise Quick AI uses the extractive MobileBERT
+question-answering model (English). Full local AI uses Qwen2.5-0.5B-Instruct
+for generated interpretations. These models are not Maa or ChatGPT and can
+make mistakes. A model's answer should not be treated as authoritative scripture.
+
+Public model weights/runtime downloads are cached by the browser; download sizes
+vary (about 30–50 MB Quick AI, about 0.5 GB Full local AI). User questions and
+conversation are processed in the browser and not logged by the Maa website.
+Conversation is held in the page for the current verse, not stored by Saarthi.
+The microphone uses browser speech recognition, which may process audio via
+the browser vendor's speech service. Only a deliberate microphone click asks
+for listening; the dictated words are editable and never automatically sent.
+ChatGPT handoff prepares a visible, copyable prompt. The learner decides
+whether to copy and paste it into ChatGPT.
+
+Model resources (pinned public ONNX conversions):
+• MobileBERT SQuAD v2, csarron — MIT base model
+  https://huggingface.co/csarron/mobilebert-uncased-squad-v2
+  https://huggingface.co/onnx-community/mobilebert-uncased-squad-v2-ONNX
+• Qwen2.5-0.5B-Instruct by Qwen — Apache 2.0 base model
+  https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct
+  https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct
+• Transformers.js v3.8.1, Hugging Face — Apache 2.0
+  https://github.com/huggingface/transformers.js
+• Chrome Language Model API documentation
+  https://developer.chrome.com/docs/ai/prompt-api

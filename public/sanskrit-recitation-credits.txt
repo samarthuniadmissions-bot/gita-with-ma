@@ -1,0 +1,7 @@
+Sanskrit synthetic speech
+The full written Sanskrit shlokas are recited with Ninada v5.1.2, a generic Sanskrit neural text-to-speech voice, not an imitation of Maa. The recordings are synthetic readings to support practice, not a traditional melodic chant.
+Ninada by Hemanth HM: https://github.com/hemanth/ninada (MIT code).
+Sanskrit female 24 kHz Mobile ONNX model: https://huggingface.co/gnumanth/ninada (CC BY 4.0).
+Training corpus: AI4Bharat Rasa (CC BY 4.0); IISc SPIRE Lab SYSPIN donor checkpoints (MIT).
+https://creativecommons.org/licenses/by/4.0/
+The original Sanskrit shloka text is retained; verse numbers are not spoken. The generated audio is encoded as MP3. Sanskrit pronunciation by synthetic voices can be imperfect. Listen with Maa for her original recitation where a video is available.

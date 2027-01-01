@@ -1,0 +1,81 @@
+/* A study companion, styled as a handwritten margin note, not a floating chatbot. */
+.saarthi{--saarthi-ink:#203b35;--saarthi-muted:#52685f;--saarthi-paper:#faf8ef;--saarthi-rule:#d8ddd0;margin:1.5rem 0;border:1px solid var(--saarthi-rule);border-radius:15px;background:var(--saarthi-paper);color:var(--saarthi-ink);overflow:hidden;text-align:left;scroll-margin-top:6rem;}
+.saarthi-head{display:flex;align-items:center;gap:.75rem;padding:1rem 1.15rem;width:100%;border:0;background:none;text-align:left;color:inherit;cursor:pointer;font:inherit;min-height:72px;}
+.saarthi-head:hover{background:#f2f2e8}
+.saarthi-logo{width:39px;height:39px;flex:0 0 39px;object-fit:contain;transform:rotate(-4deg);transition:transform .28s ease;}
+.saarthi-head:hover .saarthi-logo{transform:rotate(0deg) translateY(-2px)}
+.saarthi-title{display:flex;flex-direction:column;gap:.18rem;min-width:0;flex:1}
+.saarthi-title strong{font-family:Georgia,serif;font-size:1.25rem;line-height:1.2;font-weight:normal;color:var(--saarthi-ink)}
+.saarthi-title span{font-size:.9rem;line-height:1.35;color:var(--saarthi-muted)}
+.saarthi-chevron{width:15px;height:15px;flex:0 0 15px;transition:transform .24s ease;color:#527368;}
+.saarthi-head[aria-expanded=true] .saarthi-chevron{transform:rotate(180deg)}
+.saarthi-body{padding:0 1.15rem 1rem;animation:saarthi-unfold .28s cubic-bezier(.2,.6,.25,1) both;transform-origin:top;}
+.saarthi-body[hidden]{display:none!important}
+.saarthi-intro{margin:.1rem 0 .85rem;line-height:1.55;font-size:.94rem;color:var(--saarthi-muted);}
+.saarthi-prompts{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem;}
+.saarthi button,.saarthi input,.saarthi textarea,.saarthi select{font-family:inherit}
+.saarthi-chip{border:1px solid #cad6c8;border-radius:99px;background:#fffaf3;color:#36594e;padding:.52rem .75rem;font-size:.88rem;cursor:pointer;text-align:left;font-weight:600;}
+.saarthi-chip:hover{background:#e9efe6;border-color:#749384;}
+.saarthi-log{display:grid;gap:.7rem;max-height:360px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8ca297 transparent;}
+.saarthi-log:empty{display:none}
+.saarthi-msg{max-width:94%;padding:.75rem .9rem;border:1px solid #e1e3d7;border-radius:12px 12px 12px 4px;background:#fffdf7;white-space:pre-line;overflow-wrap:anywhere;line-height:1.62;font-size:.98rem;animation:saarthi-enter .22s ease-out both;}
+.saarthi-msg.user{background:#e2eadf;border-color:#cbd8ce;justify-self:end;border-radius:12px 12px 4px 12px;}
+.saarthi-msg-meta{display:block;font-size:.76rem;font-weight:700;letter-spacing:.025em;margin-bottom:.35rem;color:#536b5f;text-transform:none;}
+.saarthi-msg p{white-space:pre-wrap;margin:0;color:var(--saarthi-ink);}
+.saarthi-msg blockquote{margin:.55rem 0 0;padding:.6rem .7rem;border-left:2px solid #88a48d;background:#f4f5ee;color:#425b50;font-size:.88rem;line-height:1.5;white-space:pre-wrap;}
+.saarthi-form{display:grid;gap:.45rem;margin-top:.9rem;}
+.saarthi-form label{font-size:.88rem;font-weight:650;color:var(--saarthi-ink);}
+.saarthi-input{appearance:none;width:100%;box-sizing:border-box;padding:.8rem .9rem;border-radius:9px;border:1px solid #c6d2c9;background:#fffefa;color:var(--saarthi-ink);resize:vertical;min-height:76px;max-height:220px;font-size:1rem;line-height:1.5;}
+.saarthi-input:focus{outline:2px solid #5d8676;outline-offset:1px;border-color:#5d8676}
+.saarthi-form-actions{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;}
+.saarthi-send,.saarthi-mic,.saarthi-cancel{min-height:44px;padding:.55rem .85rem;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:8px;border:1px solid #497767;font-size:.9rem;font-weight:650;cursor:pointer;}
+.saarthi-send{background:#315f51;color:#fff;border-color:#315f51;margin-left:auto;}
+.saarthi-send:hover{background:#224b40;}
+.saarthi-mic,.saarthi-cancel{background:#fffaf3;color:#36594e;}
+.saarthi-mic svg{width:19px;height:19px;flex:0 0 19px}
+.saarthi-mic[aria-pressed=true]{background:#e8ebe1;border-color:#805a44;color:#8c4f32;animation:saarthi-listen 1.3s ease-in-out infinite}
+.saarthi button:disabled{opacity:.55;cursor:not-allowed;}
+.saarthi-status{font-size:.85rem;line-height:1.4;color:#52685f;min-height:1.1rem;margin:.1rem 0;}
+.saarthi-status.is-working::before{content:'';display:inline-block;width:.7rem;height:.7rem;border:2px solid #8ca699;border-right-color:transparent;border-radius:50%;vertical-align:-2px;margin-right:.45rem;animation:saarthi-spin .72s linear infinite;}
+.saarthi-foot{font-size:.82rem;color:#52685f;line-height:1.55;margin:.7rem 0 0;}
+.saarthi-tools{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.65rem;font-size:.85rem;}
+.saarthi-textbtn,.saarthi-tools a{background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:.4rem 0;color:#365f51;cursor:pointer;font:inherit;text-align:left;}
+.saarthi-options{margin:.8rem 0 0;border-top:1px solid var(--saarthi-rule);padding-top:.75rem;display:grid;gap:.4rem;}
+.saarthi-options summary{padding:.25rem 0;cursor:pointer;color:#365f51;font-size:.88rem;font-weight:650;}
+.saarthi-options label{display:block;margin:.45rem 0 .2rem;}
+.saarthi-options select{width:100%;border-radius:8px;border:1px solid #c8d3c8;padding:.6rem;background:#fffefa;color:#284d41;font-size:.9rem;}
+.saarthi button:focus-visible,.saarthi a:focus-visible,.saarthi summary:focus-visible{outline:2px solid #477963;outline-offset:3px}
+.saarthi-share{margin:.7rem 0 0;border-top:1px solid var(--saarthi-rule);padding-top:.65rem;}
+.saarthi-share[hidden]{display:none!important}
+.saarthi-share textarea{box-sizing:border-box;width:100%;font-size:.86rem;line-height:1.4;padding:.65rem;min-height:106px;max-height:180px;border:1px solid #c8d3c8;border-radius:8px;background:#fffefa;color:#284d41;}
+@keyframes saarthi-unfold{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@keyframes saarthi-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes saarthi-listen{50%{box-shadow:0 0 0 4px rgba(170,100,59,.13)}}
+@keyframes saarthi-spin{to{transform:rotate(360deg)}}
+@media(max-width:550px){.saarthi{margin:1.25rem 0;border-radius:12px;}.saarthi-head{padding:.85rem .8rem;gap:.65rem}.saarthi-body{padding:0 .8rem .9rem}.saarthi-logo{width:34px;height:34px;flex-basis:34px}.saarthi-msg{max-width:100%;padding:.65rem .7rem}.saarthi-log{max-height:42vh}.saarthi-form-actions{gap:.35rem}.saarthi-mic,.saarthi-send,.saarthi-cancel{padding:.5rem .7rem;}.saarthi-tools{gap:.35rem .8rem;}}
+@media(prefers-reduced-motion:reduce){.saarthi *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Deliberately override legacy site-wide image/label styles in this component. */
+.saarthi img.saarthi-logo{width:39px;height:39px;display:block;border-radius:0;}
+.saarthi label,.saarthi label:hover{display:block;background:none;box-shadow:none;padding:0;color:var(--saarthi-ink);transform:none;border-radius:0;cursor:default;text-align:left;}
+.saarthi [hidden]{display:none!important}
+.saarthi .saarthi-options{padding:.75rem 0 0;border-top:1px solid var(--saarthi-rule)}
+.saarthi .saarthi-options summary{color:#365f51;font-size:.88rem}
+.saarthi .saarthi-options[open] summary{margin-bottom:.3rem}
+@media(max-width:550px){.saarthi img.saarthi-logo{width:34px;height:34px}}
+/* Primary explanation affordance: a small, inviting study-card within the same panel. */
+.saarthi-explain{width:100%;display:flex;justify-content:flex-start;align-items:center;gap:.8rem;text-align:left;border:1px solid #bbcdc0;border-radius:10px;background:#e9f0e7;padding:.8rem .9rem;margin:0 0 .65rem;color:var(--saarthi-ink);cursor:pointer;transition:background .2s,border-color .2s,transform .2s;}
+.saarthi-explain:hover{background:#e0ebdf;border-color:#83a594;transform:translateY(-1px)}
+.saarthi-explain-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:50%;background:#f9f8ee;color:#426b59;}
+.saarthi-explain-icon svg{width:21px;height:21px;}
+.saarthi-explain strong{display:block;font-size:1rem;line-height:1.35;}
+.saarthi-explain small{display:block;margin-top:.15rem;font:500 .83rem/1.35 system-ui,sans-serif;text-transform:none;letter-spacing:normal;color:var(--saarthi-muted);}
+.saarthi-explain-next{display:flex;align-items:center;gap:.4rem .8rem;flex-wrap:wrap;padding:.65rem .8rem;border-left:2px solid #8da992;background:#eff2e9;border-radius:0 7px 7px 0;margin:.7rem 0 0;font-size:.86rem;color:#52685f;animation:saarthi-enter .25s ease-out both;}
+.saarthi-explain-next .saarthi-textbtn{font-weight:700;color:#305847;}
+.saarthi-head[aria-expanded=true] .saarthi-logo{animation:saarthi-lotus .65s cubic-bezier(.2,.7,.3,1) both;}
+.saarthi[data-saarthi-state=thinking] .saarthi-logo{animation:saarthi-breathe 1.8s ease-in-out infinite;}
+.saarthi .saarthi-msg.guide{animation:saarthi-answer .32s ease-out both;}
+@keyframes saarthi-lotus{from{transform:rotate(-12deg) scale(.9);opacity:.65}65%{transform:rotate(3deg) scale(1.06)}to{transform:none;opacity:1}}
+@keyframes saarthi-breathe{50%{transform:scale(1.08);opacity:.78}}
+@keyframes saarthi-answer{from{opacity:0;transform:translateY(6px) scale(.992)}to{opacity:1;transform:none}}
+@media(max-width:550px){.saarthi-explain{padding:.7rem .65rem;gap:.65rem}.saarthi-explain-icon{width:32px;height:32px;flex-basis:32px}.saarthi-explain strong{font-size:.94rem}}
+@media(prefers-reduced-motion:reduce){.saarthi .saarthi-explain,.saarthi .saarthi-explain-next,.saarthi .saarthi-logo,.saarthi .saarthi-msg.guide{animation:none!important;transition:none!important;transform:none!important}}

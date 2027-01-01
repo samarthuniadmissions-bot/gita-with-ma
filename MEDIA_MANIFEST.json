@@ -1,5 +1,5 @@
 {
-  "published_source_commit": "3d63371aee8660883619057d5cd9f7ef30003ee0",
+  "published_source_commit": "dc6a1249e8ec9fb1292c2cb1dcaa298a7c3cfde0",
   "published_site": "https://ma-teaches-geeta.rishika3008.chatgpt.site",
   "hosted_media_note": "These routes reference the existing hosted video objects, governed by the three-guest-video allowance and free sign-in. The alternative take of 1.1 is no longer offered; its original object is retained on the host. Full-size bytes are not committed. A separate deployment needs a compatible object store and media copy.",
   "hosted_media": [
@@ -461,14 +461,249 @@
       "sha256": "d89d1a3dae47fa976e57a06ecbceaeabeadf1c3735251b0573a0d5b8c15f757a"
     },
     {
-      "file": "recitation.mp3",
-      "size_bytes": 120428,
-      "sha256": "b8aa98657466cb83a46287ddfb1ed97559c27c02eb5e337075b1e278e3b9100c"
-    },
-    {
       "file": "ta.m4a",
       "size_bytes": 283664,
       "sha256": "ac3fee4af061ea6ee0ef696197d3873465daad38233a2139b3ea44ebf0ac3b3c"
+    },
+    {
+      "file": "recitation.mp3",
+      "size_bytes": 87596,
+      "sha256": "f10c40ca7f7c8ada9a3b3996a263106a4aa69e7b3ce7f4bb71e48ac7e5bde14a"
+    },
+    {
+      "file": "first-lite.mp4",
+      "size_bytes": 3057378,
+      "sha256": "c4f3ee883e467f78e834ff605b807defd28f2475a777805632ef1593c308e578"
+    },
+    {
+      "file": "pronunciation/1-2.mp3",
+      "size_bytes": 78956,
+      "sha256": "526c0627f57dec55c23ed9d962afa71bb87916bce24aefcc4f39f98eef68475a"
+    },
+    {
+      "file": "pronunciation/1-3.mp3",
+      "size_bytes": 64556,
+      "sha256": "66d8accea8c5225652873fe95b4074a5439c8197bb4337408d65ccc23f31e47e"
+    },
+    {
+      "file": "pronunciation/1-4.mp3",
+      "size_bytes": 64940,
+      "sha256": "61a215e8d0426e55bff7cfe9b8eb10f986ea1dc09f75f6397ca65a143beaf489"
+    },
+    {
+      "file": "pronunciation/1-5.mp3",
+      "size_bytes": 70316,
+      "sha256": "1dd92c679e93547bbac8bfa56b430b97dfa13d8afb8a3a4017845df0c159642f"
+    },
+    {
+      "file": "pronunciation/1-6.mp3",
+      "size_bytes": 73388,
+      "sha256": "69f2ee6adcb2f7e1597590c8ebca2f9ddca19f1ef59416769e058831d26dd43e"
+    },
+    {
+      "file": "pronunciation/1-7.mp3",
+      "size_bytes": 72044,
+      "sha256": "3e73bc54a04ad6aaa278660abab99f38ed1a90d473010f2615962cf2d442e70e"
+    },
+    {
+      "file": "pronunciation/1-8.mp3",
+      "size_bytes": 68204,
+      "sha256": "3c96b7f0bf01979230df3913b8ddd8eb4ccdd1f42e1c9bf9d70deecef62e344b"
+    },
+    {
+      "file": "pronunciation/1-9.mp3",
+      "size_bytes": 68780,
+      "sha256": "8798d5ca2be146538388af8b9beba236fea17f95d5e959abd399b8c60dac4052"
+    },
+    {
+      "file": "pronunciation/1-10.mp3",
+      "size_bytes": 70124,
+      "sha256": "704686ee58ec1ef0426dd9ad75a1bc754f1b96a6a6433ab5c521d221dd570128"
+    },
+    {
+      "file": "pronunciation/1-11.mp3",
+      "size_bytes": 69548,
+      "sha256": "7d27f12684bfce67af8e3820d9e366c08eda4e408ba0651da07962c396c2bf72"
+    },
+    {
+      "file": "pronunciation/1-12.mp3",
+      "size_bytes": 72620,
+      "sha256": "0d34c14a7c50acc5d20e664f6e79a386eae4f5cd4c542e8899f3917a42e93bcd"
+    },
+    {
+      "file": "pronunciation/1-13.mp3",
+      "size_bytes": 70508,
+      "sha256": "643e7d214e85fcfc632dab787eb346684bbbae552444054cce4217b1689d70eb"
+    },
+    {
+      "file": "pronunciation/1-14.mp3",
+      "size_bytes": 73964,
+      "sha256": "4e90c9218f08568e975de0e2ddf00c5d70fb133683bb3576f3ab7df9deba87e5"
+    },
+    {
+      "file": "pronunciation/1-15.mp3",
+      "size_bytes": 65132,
+      "sha256": "d616ec2b68cef4c63caa656979847655ebf1f2294b0c08fd82da7d772228b99e"
+    },
+    {
+      "file": "pronunciation/1-16.mp3",
+      "size_bytes": 65132,
+      "sha256": "b4d6d25efba9a6d7d096fe57d67c18ccb4a521730b36f75df7b8cb508741b1f8"
+    },
+    {
+      "file": "pronunciation/1-17.mp3",
+      "size_bytes": 69164,
+      "sha256": "ba10d8ec74bc6f024cf01fbfc6e9b6f9fd57ce55b3b454d26fe989484c5ef74b"
+    },
+    {
+      "file": "pronunciation/1-18.mp3",
+      "size_bytes": 72044,
+      "sha256": "41a3618402be713917ac27b681799ff50498f337e898ffb1b2b7c467707a710a"
+    },
+    {
+      "file": "pronunciation/1-19.mp3",
+      "size_bytes": 67244,
+      "sha256": "8ee5949fff1bb0dab1f7d3ce845fa9de0f1ffec9a7e77fdd1f610a04635367d2"
+    },
+    {
+      "file": "pronunciation/1-20.mp3",
+      "size_bytes": 69548,
+      "sha256": "3929e3ab7b33c3495e4e3eb7e76f886216287ca7ff1047f93dd79bc65fc998ae"
+    },
+    {
+      "file": "pronunciation/1-21.mp3",
+      "size_bytes": 79532,
+      "sha256": "b18341fcc2d0844d9aea5beaeb6a2a6894467f26c5ef9c7fe2e4f29c55b96173"
+    },
+    {
+      "file": "pronunciation/1-22.mp3",
+      "size_bytes": 65708,
+      "sha256": "550250011773fd4bdae4c512d4f4356889313323644e3d420958d991c75ef8de"
+    },
+    {
+      "file": "pronunciation/1-23.mp3",
+      "size_bytes": 75692,
+      "sha256": "72d2e50f6a703ea936e781b393716348721cc88766048a396223abddada56bc9"
+    },
+    {
+      "file": "pronunciation/1-24.mp3",
+      "size_bytes": 80108,
+      "sha256": "97474a06174c678b24eb7443b36a26dd5a36ea4b005bfa0a8b6d7b2e624c455a"
+    },
+    {
+      "file": "pronunciation/1-25.mp3",
+      "size_bytes": 69548,
+      "sha256": "001a40104c088b91971a98a8f11d1c32df1720cb42639106e6943a8512412788"
+    },
+    {
+      "file": "pronunciation/1-26.mp3",
+      "size_bytes": 71852,
+      "sha256": "1b3d738ce8175be6c075b52c4778ef7613aebe91a4c8a90ca77714782575fcc0"
+    },
+    {
+      "file": "pronunciation/1-27.mp3",
+      "size_bytes": 68012,
+      "sha256": "4ea14b35113f8591a6ad43d6b338bc2b6ed0194ef33495b2afb4691b7ee4f067"
+    },
+    {
+      "file": "pronunciation/1-28.mp3",
+      "size_bytes": 77036,
+      "sha256": "fb5cec5c634ce0de69208fe6f73e4683c5381bf519607ba2426f118beb476368"
+    },
+    {
+      "file": "pronunciation/1-29.mp3",
+      "size_bytes": 65516,
+      "sha256": "914996f973350016ec85b97bf7929333be1e86eac4853b0200053ece96c2abd9"
+    },
+    {
+      "file": "pronunciation/1-30.mp3",
+      "size_bytes": 69740,
+      "sha256": "4e3dd2f984de8d4fbb40ae3c576d75309105e5ec39fade60deaaad38e05de5ef"
+    },
+    {
+      "file": "pronunciation/1-31.mp3",
+      "size_bytes": 65132,
+      "sha256": "84c979249aad7fb4b22308202acfe7ec09f1dd13e73aa90d782fbac7b8b1b28d"
+    },
+    {
+      "file": "pronunciation/1-32.mp3",
+      "size_bytes": 71468,
+      "sha256": "ae8ba5bac963c88272e28a0f8b302d4f95b71f403fd92320512e156c072dcedf"
+    },
+    {
+      "file": "pronunciation/1-33.mp3",
+      "size_bytes": 77036,
+      "sha256": "757d99c80620a0177ce95b44aa5bc81552cb7f4a81156403e19707135f25e687"
+    },
+    {
+      "file": "pronunciation/1-34.mp3",
+      "size_bytes": 78764,
+      "sha256": "8bf2a46978f85d34125b0dba45c67066bd806f4f3aca831232ed9662c9b26f11"
+    },
+    {
+      "file": "pronunciation/1-35.mp3",
+      "size_bytes": 68396,
+      "sha256": "7b5ed4626645e542c7fc85d58fe4b77c5b5e59af441cf4c810a3508849cef1fc"
+    },
+    {
+      "file": "pronunciation/1-36.mp3",
+      "size_bytes": 71468,
+      "sha256": "92897df4dec61a2fa8023533ec0cabaca0255d8c6f0bcd94c78def73def37bba"
+    },
+    {
+      "file": "pronunciation/1-37.mp3",
+      "size_bytes": 71468,
+      "sha256": "2005b5b6e8c6563ba19cf62c966d3321875e2598b16acf70a98ca39e24add6c4"
+    },
+    {
+      "file": "pronunciation/1-38.mp3",
+      "size_bytes": 66092,
+      "sha256": "84f5e4abc76499f480a4030c0655489505a719d17fc6cbd345fdc1640ffdd983"
+    },
+    {
+      "file": "pronunciation/1-39.mp3",
+      "size_bytes": 66860,
+      "sha256": "25b771b7ccac425498c1acb2049c8bcf8d2ebd6b580f380a23c5bb48e12a8223"
+    },
+    {
+      "file": "pronunciation/1-40.mp3",
+      "size_bytes": 64940,
+      "sha256": "357e03a56fd9c9e2c370913dce3a1980499d6d13a181d10f27d71da54c67ceac"
+    },
+    {
+      "file": "pronunciation/1-41.mp3",
+      "size_bytes": 70124,
+      "sha256": "3485627756010ccf3f0369a77a0926241010647be1661c2a30df482060d433de"
+    },
+    {
+      "file": "pronunciation/1-42.mp3",
+      "size_bytes": 65516,
+      "sha256": "4bd66d5cf50cddde1b3a56a14d36db94695812ab857963c2e5e8f0fe91bf52ec"
+    },
+    {
+      "file": "pronunciation/1-43.mp3",
+      "size_bytes": 76268,
+      "sha256": "f37b0a58e662ddcc168c437412ed0e6251e4ee6edc7616bd681c1e86b8b1a084"
+    },
+    {
+      "file": "pronunciation/1-44.mp3",
+      "size_bytes": 61868,
+      "sha256": "3192dc63dba5c89ed610a98b3c8a97de0f7e96f068c584d6c61eb9ef8b4df509"
+    },
+    {
+      "file": "pronunciation/1-45.mp3",
+      "size_bytes": 66476,
+      "sha256": "d1cfa96b306b4a32b974ccb74ae1f710ff64288aa02235249a931c3735b797b9"
+    },
+    {
+      "file": "pronunciation/1-46.mp3",
+      "size_bytes": 64364,
+      "sha256": "839c80ec69c615683bb1ed70d345191e0c5c3a5bb9a8a9ec4d29358928430d01"
+    },
+    {
+      "file": "pronunciation/1-47.mp3",
+      "size_bytes": 88364,
+      "sha256": "7485b0a617184e587846019b1c75dbe03832cdd3b7e8ee478b49eb992c04c738"
     }
   ]
 }
