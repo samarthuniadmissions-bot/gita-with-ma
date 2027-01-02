@@ -80,7 +80,7 @@ function movieControls(v,first,lessonIndex){
  const langs={hi:'हिन्दी',en:'English',gu:'ગુજરાતી',mr:'मराठी',bn:'বাংলা',ta:'தமிழ்',es:'Español',pt:'Português (Brasil)',de:'Deutsch',fr:'Français',it:'Italiano',ja:'日本語'}
  const all=Object.keys(langs),base=first?'/api/first/':'/api/video/'+lessonIndex+'/tracks/'
  const controls=document.createElement('div');controls.className='movieControls'
- const optionHtml=(available,isAudio)=>all.map(code=>`<option value="${code}" ${available.includes(code)?'':'disabled'}>${langs[code]}${isAudio?(code==='hi'?' · '+tr('Maa (original)','माँ (मूल आवाज़)'):' · '+tr('AI dub','एआई डब')):''}${available.includes(code)?'':' · '+tr('Not available yet','अभी उपलब्ध नहीं')}</option>`).join('')
+ const optionHtml=(available,isAudio)=>all.filter(code=>available.includes(code)).map(code=>`<option value="${code}" ${available.includes(code)?'':'disabled'}>${langs[code]}${isAudio?(code==='hi'?' · '+tr('Maa (original)','माँ (मूल आवाज़)'):' · '+tr('AI dub','एआई डब')):''}${available.includes(code)?'':' · '+tr('Not available yet','अभी उपलब्ध नहीं')}</option>`).join('')
  controls.innerHTML=`<div class="seekControls"><button type="button" class="seekButton" data-skip="-10" aria-label="Back 10 seconds">↶ 10s</button><button type="button" class="seekButton" data-skip="10" aria-label="Forward 10 seconds">10s ↷</button></div><div>${tr('Speed','गति')} ${speeds('movie','movieSpeed()')}</div><div>${tr('Audio','आवाज़')} <select aria-label="Video audio" class="voiceTrack"></select></div><div>${tr('Subtitles','उपशीर्षक')} <select aria-label="Subtitles" class="ccTrack"></select></div><p class="trackStatus" role="status"></p>`
  if(first)controls.insertAdjacentHTML('afterbegin','<div><select aria-label="Playback quality" class="resolution"><option value="full">Full HD · 1080p</option><option value="lite">Data saver</option></select></div>')
  v.after(controls);v.playbackRate=prefs.movie
@@ -121,7 +121,7 @@ function movieControls(v,first,lessonIndex){
   voice.value=actualAudio.includes(prefs.track)?prefs.track:'hi'
   cc.value=actualCaptions.includes(prefs.captions)?prefs.captions:'off'
   for(const lang of actualCaptions){let t=document.createElement('track');t.kind='subtitles';t.label=langs[lang];t.srclang=lang;t.src=base+lang+'.vtt';v.append(t)}
-  status.textContent=actualAudio.length===all.length&&actualCaptions.length===all.length?'':tr('Only verified audio and subtitle tracks are enabled. Other languages are not yet available for this lesson.','केवल सत्यापित ऑडियो और उपशीर्षक चालू हैं। इस पाठ के लिए अन्य भाषाएँ अभी उपलब्ध नहीं हैं।')
+  status.textContent=actualAudio.length===all.length&&actualCaptions.length===all.length?'':actualAudio.length===1&&!actualCaptions.length?tr('Maa’s original recording is available. Translated audio and subtitles are coming soon.','माँ की मूल रिकॉर्डिंग उपलब्ध है। अनुवादित ऑडियो और उपशीर्षक जल्द आएँगे।'):tr('Available languages are shown above. More translations are coming soon.','उपलब्ध भाषाएँ ऊपर दिखाई गई हैं। अधिक अनुवाद जल्द आएँगे।')
   if(!first&&actualAudio.length>1&&!controls.querySelector('.voiceCredits')){const credit=document.createElement('a');credit.className='voiceCredits link';credit.href='/language-track-credits.txt';credit.target='_blank';credit.rel='noopener';credit.textContent=tr('AI voice credits','एआई आवाज़ का श्रेय');controls.append(credit)}
   changeVoice(false);changeCaptions(false)
  }

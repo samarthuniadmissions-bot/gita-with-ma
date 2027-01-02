@@ -1,7 +1,7 @@
 {
-  "published_source_commit": "c73a7a6bb543e294d6e9514d47be2d9d82d43e23",
+  "published_source_commit": "b61f9c130e41762e42c8dbc63a46b0529e09546a",
   "published_site": "https://ma-teaches-geeta.rishika3008.chatgpt.site",
-  "hosted_media_note": "These routes reference the existing hosted video objects, governed by the three-guest-video allowance and free sign-in. The alternative take of 1.1 is no longer offered; its original object is retained on the host. Full-size bytes are not committed. A separate deployment needs a compatible object store and media copy.",
+  "hosted_media_note": "These routes reference the existing hosted video objects, governed by the three-guest-video allowance and free sign-in. The alternative take of 1.1 is no longer offered; its original object is retained on the host. Full-size bytes are not committed. A separate deployment needs a compatible object store and media copy. Chapter 2 original recordings are being added; only verified published rows are listed.",
   "hosted_media": [
     {
       "path": "/api/first/first.mp4",
@@ -401,6 +401,86 @@
       "label": "1.33",
       "size_bytes": 189060172,
       "object_id": "ddb5676fd0a6c074681d96411f0e4643df39681cad9b0559553091e18fc28889",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/chapter2/intro.mp4",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/chapter2/intro.mp4",
+      "label": "2.intro",
+      "size_bytes": 16434887,
+      "object_id": "8bb9b8ff3771b935b77e68b9f90b029500555b636aa74405579e818b08de60ee",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/47",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/47",
+      "label": "2.1",
+      "size_bytes": 62465648,
+      "object_id": "02cf6c2aa207bb298773f2086b4ef8aa838534ccd513f68ca09bd1289ca35eda",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/49",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/49",
+      "label": "2.3",
+      "size_bytes": 54851932,
+      "object_id": "23f8500ccc88f3e8777810b516741d066e69b0da883ecc5d089af85cba59a299",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/48",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/48",
+      "label": "2.2",
+      "size_bytes": 53105971,
+      "object_id": "08728829e47e53199e4653b03bc743b74a92c6b9424779393239cdc3464980aa",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/61",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/61",
+      "label": "2.15",
+      "size_bytes": 58801400,
+      "object_id": "5396597262514025082012b40c1b870d49698ccaf12846ca450c80781cf7d403",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/50",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/50",
+      "label": "2.4",
+      "size_bytes": 56569558,
+      "object_id": "7d13e008ed023a9423476581d025edc2a80737470ead70ead7cea17d3e234a5f",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/62",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/62",
+      "label": "2.16",
+      "size_bytes": 57127328,
+      "object_id": "f261ba652f6e1f76894f1c215ac10733165785df7adeeb964f8a96efe400157b",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/51",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/51",
+      "label": "2.5",
+      "size_bytes": 61423944,
+      "object_id": "f30d6437102dbc8d107c469a4750a2033d6c0596896eaf7814f817d637306821",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/63",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/63",
+      "label": "2.17",
+      "size_bytes": 49170911,
+      "object_id": "e609ba3c7e33da63d601985cbf48cfdf02c2bc1aa1fac721634d8d9a15032757",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/52",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/52",
+      "label": "2.6",
+      "size_bytes": 62663503,
+      "object_id": "a3006873af35749b70666edfff3dc5324397aa9e30151801c7c03a478644360c",
       "chunk_bytes": 2097152
     }
   ],

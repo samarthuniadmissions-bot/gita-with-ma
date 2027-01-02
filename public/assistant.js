@@ -27,7 +27,28 @@ globalThis.Saarthi=(()=>{
  const stopWords=new Set('a an the of to it is was are were be been this that these those and or with by for from in on at as about what which who whom when where why how did do does can could should would i me my you your he his she her they their them we our explain please meaning shloka verse tell say know also more'.split(' '));
  function queryWithHistory(q,history=[]){
   const previous=history.filter(m=>m.role==='user').at(-1)?.content||'';
-  return /\b(it|they|he|she|this|that|there|then|those|them)\b/i.test(q)&&previous?previous+' '+q:q;
+  return /\b(it|they|he|she|this|that|there|then|those|them)\b/i.test(q)&&!/\b(this|that)\s+(shloka|verse|chapter|lesson)\b/i.test(q)&&previous?previous+' '+q:q;
+ }
+ function matchedSource(i,q){
+  const c=contextFor(i,q),terms=[...new Set(canon(q).match(/[a-z]{3,}/g)||[])].filter(x=>!stopWords.has(x));
+  const exact=c.gloss.split(';').map(x=>x.trim()).filter(x=>{const key=canon(x.split('—')[0]);return terms.some(t=>key.includes(t)&&t.length>3)});
+  if(exact.length)return {text:'Bhagavad Gita '+c.verse+' · Word meanings:\n'+exact.join('\n')+'\n\nIn this verse: '+c.alternate};
+  const explicit=refs(q,i);
+  if(explicit.length)return {text:explicit.map(n=>'Bhagavad Gita '+num(n)+': '+trans(n)).join('\n\n')};
+  return {text:'Bhagavad Gita '+c.verse+': '+c.alternate+'\n\n'+c.others.slice(0,2).map(x=>x.verse+': '+x.meaning).join('\n\n')};
+ }
+ function checkLocalAnswer(i,q,answer,previous,expanded){
+  if(!answer||answer.length<15)return false;
+  if(expanded===q){
+   const previousAnswer=previous.filter(m=>m.role==='assistant').at(-1)?.content||'';
+   const a=canon(answer).replace(/[^a-z0-9 ]/g,''),b=canon(previousAnswer).replace(/[^a-z0-9 ]/g,'');
+   if(a.length>55&&b.includes(a.slice(0,Math.floor(a.length*.75))))return false;
+   const terms=[...new Set(canon(q).match(/[a-z]{4,}/g)||[])].filter(x=>!stopWords.has(x));
+   const gloss=canon(lesson(i)[4]);
+   const askedTerm=terms.find(t=>gloss.includes(t)&&t.length>4);
+   if(askedTerm&&!a.includes(askedTerm)&&!deva(answer))return false;
+  }
+  return true;
  }
  function factualContext(i,q,history=[]){
   const text=queryWithHistory(q,history),battle=/kurukshetra|mahabharat|battle|war|युद्ध|कुरुक्षेत्र/i.test(text);
@@ -282,7 +303,7 @@ globalThis.Saarthi=(()=>{
       else if(m.phase==='cpu')status(L('Trying slower device-only mode…','धीमा उपकरण मोड आज़मा रहे हैं…'),true);
       else if(m.phase==='answering')status(L('Reading the lesson…','पाठ पढ़ रहे हैं…'),true);
      }else if(m.type==='delta'){
-      let box=element('.saarthi-draft');if(!box){box=message('guide','','Saarthi · '+L('Writing…','लिख रहे हैं…'));box.classList.add('saarthi-draft');}box.querySelector('p').textContent+=String(m.text||'');status(L('Writing an answer…','उत्तर लिख रहे हैं…'),true);
+      status(L('Writing and checking an answer…','उत्तर लिख और जाँच रहे हैं…'),true);
      }else if(m.type==='result'){element('.saarthi-draft')?.remove();workerJob=null;job.resolve(m);}
      else if(m.type==='error'){element('.saarthi-draft')?.remove();workerJob=null;job.reject(Error(m.message));}
     };
@@ -329,7 +350,7 @@ globalThis.Saarthi=(()=>{
    if(mode==='auto'){
     const answer=await browserAnswer(i,expanded,id);
     if(id!==seq||state!==owner)return;
-    if(answer){message('guide',answer,'Saarthi · '+L('Browser AI','ब्राउज़र AI')+' · '+num(i));state.history.push({role:'assistant',content:answer});status('');return;}
+    if(answer&&checkLocalAnswer(i,q,answer,previous,expanded)){message('guide',answer,'Saarthi · '+L('Browser AI','ब्राउज़र AI')+' · '+num(i));state.history.push({role:'assistant',content:answer});status('');return;}
    }
    if(mode==='quick'){
     if(deva(q)){
@@ -350,9 +371,10 @@ globalThis.Saarthi=(()=>{
     }else {message('guide',L('I could not find a reliable answer directly in the lesson. Try a more specific question, Full local AI, or ChatGPT.','पाठ में विश्वसनीय उत्तर नहीं मिला। थोड़ा स्पष्ट प्रश्न पूछें, पूरा स्थानीय AI चुनें या ChatGPT का उपयोग करें।'),'Saarthi · '+L('No direct passage found','सीधा अंश नहीं मिला'));element('[data-saarthi=deeper]').hidden=false;}
     return;
    }
-   const messages=[{role:'system',content:compactPrompt(i,expanded)},...state.history.slice(-5,-1).map(x=>({role:x.role,content:x.content.slice(0,300)})),{role:'user',content:q}];
+   const messages=[{role:'system',content:compactPrompt(i,expanded)},...(expanded===q?[]:state.history.slice(-5,-1).map(x=>({role:x.role,content:x.content.slice(0,300)}))),{role:'user',content:q}];
    const result=await localAnswer('deep',{question:q,messages},id);
    if(id!==seq||state!==owner)return;
+   if(!checkLocalAnswer(i,q,result.text,previous,expanded)){const reliable=matchedSource(i,q);message('guide',L('I couldn’t produce a reliable explanation for that question yet. Here is the relevant original lesson material, rather than an uncertain answer.','इस प्रश्न का विश्वसनीय उत्तर अभी नहीं बन पाया। यह पाठ की मूल सामग्री है।')+'\n\n'+reliable.text,L('Verified lesson source','सत्यापित पाठ स्रोत'));return;}
    message('guide',result.text,'Saarthi · '+L('Local AI interpretation','स्थानीय AI व्याख्या')+' · '+num(i));
    state.history.push({role:'assistant',content:result.text});status('');
   }catch(e){
