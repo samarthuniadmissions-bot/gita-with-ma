@@ -72,7 +72,7 @@ function say(el,text,full=false){
 function playVerse(i){let b=$('.playVerse');if(active===b)return stopSpeech();say(b,verses[i][2],true)}
 function changeSpeed(){document.querySelectorAll('select[onchange*="changeSpeed"]').forEach(s=>s.value=prefs.speed);if(clip)clip.playbackRate=prefs.speed;else if(active?.classList.contains('playVerse'))say(active,verses[+active.dataset.id][2],true)}
 function movieSpeed(){let v=$('video');if(v)v.playbackRate=prefs.movie;document.querySelectorAll('select[onchange*="movieSpeed"]').forEach(s=>s.value=prefs.movie)}
-const DUB_START_SECONDS=Object.freeze([16.120,9.400,9.460,8.640,8.607,8.597,9.537,9.717,8.477,8.207,8.277,10.237,9.737,9.497,10.827,9.487,9.557,9.927,8.677,9.327,8.877,8.117,9.297,10.467,9.417,9.377,13.027,11.607,10.597,11.427,10.437,11.437,11.477,12.147,12.971,12.750,12.547,11.930,11.281,11.086,15.312,11.218,12.384,11.963,12.085,10.655,11.976]);
+const DUB_START_SECONDS=Object.freeze([15.14,9.4,9.46,8.64,8.607,8.597,9.537,9.717,8.477,8.207,8.277,10.237,9.737,9.497,10.827,9.487,9.557,9.927,8.677,9.327,8.877,8.117,9.297,10.467,9.417,9.377,13.027,11.607,10.597,11.427,10.437,11.437,11.477,12.147,12.971,12.75,12.547,11.93,11.281,11.086,15.312,11.218,12.384,11.963,12.085,10.655,11.976]);
 function canUseDub(index,time,selected,ready,aligned){return selected!=='hi'&&!!selected&&Number.isFinite(DUB_START_SECONDS[index])&&time>=DUB_START_SECONDS[index]&&ready&&aligned}
 function movieControls(v,first,lessonIndex){
  const langs={hi:'हिन्दी',en:'English',gu:'ગુજરાતી',mr:'मराठी',bn:'বাংলা',ta:'தமிழ்',es:'Español',pt:'Português (Brasil)',de:'Deutsch',fr:'Français',it:'Italiano',ja:'日本語'}
@@ -89,7 +89,7 @@ function movieControls(v,first,lessonIndex){
   quality.onchange=()=>{const pos=v.currentTime,playing=!v.paused,rate=v.playbackRate;v.pause();v.onloadedmetadata=()=>{v.currentTime=Math.min(pos,v.duration);v.playbackRate=rate;if(playing)v.play().catch(()=>{})};v.src='/api/first/'+quality.value+'.mp4'}
  }
  const voice=controls.querySelector('.voiceTrack'),cc=controls.querySelector('.ccTrack'),status=controls.querySelector('.trackStatus')
- const dub=new Audio();dub.preload='auto';dub.muted=true;v.dub=dub
+ const dub=new Audio();dub.preload='none';dub.muted=true;v.dub=dub
  const mix=controls.querySelector('.dubMix'),phase=controls.querySelector('.dubPhase'),muteButton=controls.querySelector('.dubMute');
  let desiredNativeMute=!!v.muted,audioMuted=!!v.muted,stalled=false,playPending=false,framePending=false,activeDub=false,voiceRevision=0;
  const selectedDub=()=>voice.value&&voice.value!=='hi'&&Number.isFinite(DUB_START_SECONDS[lessonIndex]);
@@ -111,14 +111,14 @@ function movieControls(v,first,lessonIndex){
  function sync(){
   if(!v.isConnected||!selectedDub()){dub.pause();setMix(false);return}
   if(v.paused||v.seeking||stalled){dub.pause();setMix(false);return}
-  alignDub();
+  dub.preload='auto';alignDub();
   if(dub.paused&&!playPending&&!dub.ended){playPending=true;const revision=voiceRevision;dub.muted=true;dub.play().catch(e=>{if(revision!==voiceRevision||e.name==='AbortError'||!selectedDub())return;voice.value='hi';changeVoice(false);notify(tr('Dub unavailable · Maa’s original is playing','डब उपलब्ध नहीं है · माँ की मूल आवाज़ चल रही है'))}).finally(()=>{if(revision===voiceRevision){playPending=false;if(!v.paused&&selectedDub())sync();}})}
   const aligned=!dub.seeking&&Math.abs(dub.currentTime-v.currentTime)<.4;
   setMix(canUseDub(lessonIndex,v.currentTime,voice.value,dub.readyState>=2&&!dub.paused&&!dub.ended,aligned));
  }
  function changeVoice(persist=true){
   voiceRevision++;playPending=false;dub.pause();dub.muted=true;if(persist)pref('track',voice.value)
-  if(selectedDub()){const next=base+voice.value+'.m4a';if(dub.getAttribute('src')!==next){dub.src=next;dub.load();}alignDub(true);}
+  if(selectedDub()){const next=base+voice.value+'.m4a';dub.preload='none';if(dub.getAttribute('src')!==next){dub.src=next;}if(!v.paused){dub.preload='auto';alignDub(true);}}
   setMix(false);sync()
  }
  muteButton.onclick=()=>{audioMuted=!audioMuted;setMix(activeDub)};
