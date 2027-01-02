@@ -1,7 +1,7 @@
 {
-  "published_source_commit": "b61f9c130e41762e42c8dbc63a46b0529e09546a",
+  "published_source_commit": "ab2018e366ea636b3cdfea906c632841fb7f6348",
   "published_site": "https://ma-teaches-geeta.rishika3008.chatgpt.site",
-  "hosted_media_note": "These routes reference the existing hosted video objects, governed by the three-guest-video allowance and free sign-in. The alternative take of 1.1 is no longer offered; its original object is retained on the host. Full-size bytes are not committed. A separate deployment needs a compatible object store and media copy. Chapter 2 original recordings are being added; only verified published rows are listed.",
+  "hosted_media_note": "These routes reference the existing hosted video objects, governed by the three-guest-video allowance and free sign-in. The alternative take of 1.1 is no longer offered; its original object is retained on the host. Full-size bytes are not committed. A separate deployment needs a compatible object store and media copy. Chapter 2 original recordings are being added; only verified published rows are listed. Chapter transitions are distinct edited excerpts of Maa's original transition recording; the original remains preserved.",
   "hosted_media": [
     {
       "path": "/api/first/first.mp4",
@@ -404,14 +404,6 @@
       "chunk_bytes": 2097152
     },
     {
-      "path": "/api/chapter2/intro.mp4",
-      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/chapter2/intro.mp4",
-      "label": "2.intro",
-      "size_bytes": 16434887,
-      "object_id": "8bb9b8ff3771b935b77e68b9f90b029500555b636aa74405579e818b08de60ee",
-      "chunk_bytes": 2097152
-    },
-    {
       "path": "/api/video/47",
       "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/47",
       "label": "2.1",
@@ -481,6 +473,94 @@
       "label": "2.6",
       "size_bytes": 62663503,
       "object_id": "a3006873af35749b70666edfff3dc5324397aa9e30151801c7c03a478644360c",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/64",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/64",
+      "label": "2.18",
+      "size_bytes": 57419500,
+      "object_id": "70217e9b407e93ede6c5353291d4a9b81f8f8780b9071ed7cba8d7069986670d",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/53",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/53",
+      "label": "2.7",
+      "size_bytes": 72897690,
+      "object_id": "4148086f2f00d61e1e3d794c6859550a545d92759544f64237e70a50b9d8a5a4",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/54",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/54",
+      "label": "2.8",
+      "size_bytes": 63772821,
+      "object_id": "343d1f96ccf19c6cca327da3a231fbed9cee4c2d56323291a27d0596987f062e",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/55",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/55",
+      "label": "2.9",
+      "size_bytes": 48832929,
+      "object_id": "07cfb338edbb405ff3ff608be5d454f6a7e251cf1970c3d24e9e5c852712c1e5",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/56",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/56",
+      "label": "2.10",
+      "size_bytes": 54645346,
+      "object_id": "9978b0d03373ef5335b6cd035c00a573d8d06a8e0d06c474790214b5288fc809",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/57",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/57",
+      "label": "2.11",
+      "size_bytes": 55453664,
+      "object_id": "7ccb31b59c25aa07e3d07363802f9593380da4ea101b200620df8ec2db421695",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/58",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/58",
+      "label": "2.12",
+      "size_bytes": 55111805,
+      "object_id": "4909023310cbf711a1d55daba4cb61da843400f1151cdc9ee2f0f3465d43e6c5",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/59",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/59",
+      "label": "2.13",
+      "size_bytes": 58591232,
+      "object_id": "b4493049702bbdc52eb12d7427b192b0f86b117d231d774d85b09cee81953d09",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/video/60",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/video/60",
+      "label": "2.14",
+      "size_bytes": 54875599,
+      "object_id": "487a005760d7dc7826e3e173f053622c609015593b78f253cbde3c70bf8fa4c3",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/chapter1/conclusion.mp4",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/chapter1/conclusion.mp4",
+      "label": "1.conclusion",
+      "size_bytes": 8238811,
+      "object_id": "653a85cbd6d45b9da3ac6f993e4055d6a8b0186b1919e5cc68634546ff3d572a",
+      "chunk_bytes": 2097152
+    },
+    {
+      "path": "/api/chapter2/intro.mp4",
+      "url": "https://ma-teaches-geeta.rishika3008.chatgpt.site/api/chapter2/intro.mp4",
+      "label": "2.intro",
+      "size_bytes": 9271534,
+      "object_id": "5ec69b30fe3c3f78a5a5baa0c414c84a6d555077b135c0d996df5aa28eb80b6a",
       "chunk_bytes": 2097152
     }
   ],

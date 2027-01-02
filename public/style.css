@@ -168,3 +168,65 @@ header{background:#fffdf7}
 .readingLines[data-script=roman] [lang=sa],.readingLines[data-script=sanskrit] [lang=sa-Latn]{display:none}
 .readingLines[data-script=roman] .linePair [lang=sa-Latn]{font-size:clamp(20px,2.2vw,27px);line-height:1.75;color:#274c3e}
 @media(max-width:540px){.script-picker{align-items:flex-start;flex-direction:column;gap:10px}.script-picker select{max-width:100%;width:100%}.entry-roman{font-size:14px}}
+
+/* A single, focused chapter path; extra reflections are optional. */
+.layout.learning-path{display:block;max-width:870px;padding:32px clamp(18px,4vw,48px) 44px}
+.learning-path .course{min-width:0}
+.learning-path .home-welcome{margin-bottom:24px}
+.learning-path .unit{border-radius:12px;padding:23px 24px;align-items:center}
+.learning-path .unit h1{margin:7px 0 0;font-size:clamp(23px,3vw,32px)}
+.learning-path .unit button{flex:0 0 auto}
+.learning-path .chapter-video-status{margin:12px 0 18px;padding:8px 12px;font-size:14px}
+.learning-path .chapterCount{margin-top:16px;gap:12px}
+.learning-path .range{justify-content:space-between;background:#fffdf8;border:1px solid #dfd5c2;padding:8px 12px;border-radius:10px;margin:20px 0 12px;font-weight:650;color:#405749}
+.learning-path .range:before,.learning-path .range:after{display:none}
+.learning-path .range button{min-width:40px;min-height:40px;border:1px solid #ded8c9;border-radius:8px;background:#fffefa}
+.learning-path .range button:hover{background:#e9eee2}
+.learning-path .range button:disabled{opacity:.35}
+.learning-path .readList{display:grid;gap:12px;background:transparent;border:none;border-radius:0;overflow:visible}
+.learning-path .readList .entry{background:#fffdf8;border:1px solid #e3d9c7;border-radius:10px;padding:20px;gap:15px;align-items:start;transition:border-color .18s,background .18s}
+.learning-path .readList .entry:hover{background:#fffefa;border-color:#9caa91}
+.learning-path .readList .entry.now{background:#eef1e7;border-color:#a9bba4;box-shadow:none}
+.learning-path .entry-number{width:42px;min-height:39px;background:#f0e9da;border-radius:7px;padding:8px 4px;line-height:1.2;color:#765a3d}
+.learning-path .entry-verse{font-size:clamp(17px,2.1vw,20px);line-height:1.68;color:#244339}
+.learning-path .entry-roman{font-size:14px;line-height:1.55;color:#51665a;margin:8px 0 0}
+.learning-path .entry-label{margin-top:10px;color:#416653;font-size:13px;letter-spacing:0}
+.learning-path .entry-action{align-self:center;background:#e5ebe1;border-radius:50%;padding:6px;display:grid;place-items:center}
+.learning-path .entry-action svg{width:19px;height:19px}
+.learning-path .reviewRow{margin:20px 0 14px;flex-wrap:wrap}
+.path-extras{margin:18px 0 0;padding:12px 14px;border:1px solid #dcd5c5;border-radius:10px;background:#fffdf7;box-shadow:none}
+.path-extras summary{color:#315b49;cursor:pointer;font-weight:650}
+.path-extras aside{display:block;width:100%;margin:12px 0 0;position:static}
+.path-extras .box.thought{margin:0 0 12px;padding:16px}
+.path-extras .box.thought [lang=sa]{font-size:17px}
+.path-extras .notelink{margin:0}
+.chapter-transition-card{overflow:hidden;border:1px solid #dfd5c2;border-radius:12px;background:#fffdf7;margin:20px 0;padding:0}
+.chapter-transition-card .transition-head{padding:20px 22px 12px}
+.transition-head .transition-label{display:block;color:#8c633e;font-size:13px;font-weight:650;letter-spacing:.045em;margin-bottom:7px}
+.transition-head h3{font-size:clamp(19px,2vw,24px);margin:0 0 6px;color:#2e493a}
+.transition-head p{margin:0;color:#596956;font-size:15px;line-height:1.55}
+.chapter-transition-card video{width:100%;max-height:410px;aspect-ratio:16/9;object-fit:contain;border-radius:0;background:#1d3228}
+@media(max-width:825px){.layout.learning-path{max-width:650px;padding:14px 4% 30px}.learning-path .unit{padding:17px}.learning-path .unit button{font-size:12px;white-space:nowrap}.learning-path .readList .entry{padding:15px 11px;gap:10px}.learning-path .entry-number{width:34px;min-height:33px;font-size:13px}.learning-path .entry-roman{font-size:13px}.learning-path .chapterCount{font-size:13px}.chapter-transition-card .transition-head{padding:15px 16px 12px}.path-extras aside{display:block}}
+@media(prefers-reduced-motion:reduce){.learning-path .readList .entry{transition:none!important}}
+.transition-player{padding:0 20px 16px}
+.transition-player video{border-radius:8px;max-height:335px;width:min(100%,600px);margin:0 auto;background:#1d3228;aspect-ratio:16/9}
+.transition-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 10px;margin:12px auto 0;font-size:14px;color:#405e4e}
+.transition-controls .seekButton{min-height:36px;border:1px solid #d7d8cc;border-radius:8px;background:#fffdf8;color:#315b49;padding:5px 12px}
+.transition-controls select{border:1px solid #d7d8cc;border-radius:8px;color:#315b49;background:#fffdf8;padding:7px 10px}
+.chapter-ending{display:grid;grid-template-columns:46px minmax(0,1fr) 24px;gap:14px;align-items:center;padding:18px;border:1px solid #b8c5ac;border-radius:12px;background:#eff2e6;color:#294d3b;margin-top:18px;text-decoration:none}
+.chapter-ending:hover{background:#e6ecdd}
+.chapter-ending .ending-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:#d5e3cf}
+.chapter-ending .ending-icon svg{width:25px}
+.chapter-ending small{display:block;font-size:12px;letter-spacing:.04em;color:#826541;line-height:1.4}
+.chapter-ending strong{display:block;font:600 20px/1.35 Lora,serif;margin:4px 0}
+.chapter-ending span span{display:block;color:#526951;font-size:14px;line-height:1.4}
+.conclusion-page .conclusion-video{margin-top:18px}
+.conclusion-page .transition-head h2{font-size:clamp(25px,3vw,32px);margin:4px 0 9px}
+.conclusion-reflection{padding:18px 20px;background:#f0eee3;border:1px solid #e0d7c4;border-radius:9px;margin:18px 0}
+.conclusion-reflection p{margin:7px 0 0;line-height:1.6}
+.readingLines .linePair{margin:12px 0}
+@media(max-width:540px){.transition-player{padding:0 10px 12px}.transition-controls{font-size:13px;gap:7px}.chapter-ending{padding:14px;grid-template-columns:36px minmax(0,1fr) 19px}.chapter-ending .ending-icon{width:36px;height:36px}.chapter-ending strong{font-size:18px}}
+.movieControls .dubMix{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-basis:100%;padding:6px 9px;border:1px solid #d5dfd2;border-radius:8px;background:#edf2e7;color:#315a49}
+.movieControls .dubMix[hidden]{display:none!important}
+.movieControls .dubPhase{font-size:13px;line-height:1.4;color:#315a49}
+.movieControls .dubMute{font-size:12px;background:#fffdf8;border:1px solid #d4dccd;border-radius:6px;padding:5px 9px;color:#315a49;white-space:nowrap}
