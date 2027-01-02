@@ -1,4 +1,4 @@
-const recorded=new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73])
+const recorded=new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91])
 const NAME="Maa Teaches Geeta"
 const $=s=>document.querySelector(s)
 const paths={Chapters:'M4 4h16v16H4ZM8 4V20M12 9h4M12 13h4',Practice:'M5 7h12l-3-3M19 17H7l3 3M19 8v4M5 16v-4',
@@ -66,6 +66,7 @@ if(s<5){
  <details><summary>${tr('Compare translations','अनुवादों की तुलना')}</summary><div class="compare"><div><b>Swami Sivananda</b><p lang="en">${en}</p></div><div><b>${i==6||i==576?'Swami Adidevananda':'Shri Purohit Swami'}</b><p lang="en">${simple}</p></div></div><div class="muted">${i==6||i==576?'Swami Adidevananda':'Shri Purohit Swami'} · <a href="https://github.com/gita/gita" target="_blank" rel="noopener">Text source ↗</a></div></details>
  <details class="reflect" ${journal()[i]?'open':''}><summary>${tr('Personal reflection','मेरे विचार')}</summary><p>${i===0?tr('Think of a disagreement where you took sides. How would you describe it if everyone involved were family?','किसी विवाद को याद करें। अगर दोनों पक्ष आपके अपने होते तो आप उसका वर्णन कैसे करते?'):chapters[c-1][2]}</p><textarea aria-label="Reflection" maxlength="4000" oninput="note(${i},this)" placeholder="${tr('What did you notice in this verse?','इस श्लोक में आपने क्या देखा?')}">${safe(journal()[i])}</textarea><span class="muted" id="stored">${tr('Notes stay in this browser.','आपके विचार इसी ब्राउज़र में रहते हैं।')}</span></details>
  <h3 class="watch">${icon('play')} Learn with Maa</h3>
+ ${(i===88||i===89)&&recorded.has(88)&&recorded.has(89)?'<p class="muted">Maa explains Shlokas 2.42 and 2.43 together in this recording.</p>':''}
  <div class="video center" id="video"><p>Checking for Maa’s recording…</p></div>
  </article><div class="actions"><a href="#chapter/${c}/${Math.floor((n-1)/5)}">${icon('back')} Path</a><a class="btn" href="${lesson(i,5)}">Start practice ${icon('arrow')}</a></div></section>`
 }
