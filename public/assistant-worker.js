@@ -55,7 +55,8 @@ async function extract(id,model,question,sources){
  send(id,'result',{kind:'quick',found:true,...best});
 }
 async function generate(id,model,messages){
- const result=await model(messages,{max_new_tokens:240,do_sample:false,repetition_penalty:1.1});
+ const streamer=new runtime.TextStreamer(model.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:text=>{if(text)send(id,'delta',{text})}});
+ const result=await model(messages,{max_new_tokens:150,do_sample:false,repetition_penalty:1.1,streamer});
  const generated=result?.[0]?.generated_text;
  const last=Array.isArray(generated)?generated.filter(x=>x.role==='assistant').at(-1)?.content:undefined;
  const answer=String(last||'').trim();

@@ -79,3 +79,42 @@
 @keyframes saarthi-answer{from{opacity:0;transform:translateY(6px) scale(.992)}to{opacity:1;transform:none}}
 @media(max-width:550px){.saarthi-explain{padding:.7rem .65rem;gap:.65rem}.saarthi-explain-icon{width:32px;height:32px;flex-basis:32px}.saarthi-explain strong{font-size:.94rem}}
 @media(prefers-reduced-motion:reduce){.saarthi .saarthi-explain,.saarthi .saarthi-explain-next,.saarthi .saarthi-logo,.saarthi .saarthi-msg.guide{animation:none!important;transition:none!important;transform:none!important}}
+
+/* Separate, floating study companion. Never changes the lesson's layout. */
+.saarthi{position:fixed;z-index:30;right:24px;bottom:24px;margin:0;border:0;border-radius:0;background:transparent;overflow:visible;width:auto;max-width:calc(100vw - 32px);font:16px/1.5 system-ui,sans-serif;box-shadow:none}
+.saarthi .saarthi-head{width:62px;height:62px;min-height:62px;padding:8px;display:grid;place-items:center;gap:0;border-radius:50%;background:#234f42;border:1px solid #285a4b;color:#fff;box-shadow:0 7px 24px #234f4238;position:relative;transition:transform .2s,box-shadow .2s}
+.saarthi .saarthi-head:hover{background:#315f51;transform:translateY(-3px);box-shadow:0 10px 25px #234f4250}
+.saarthi .saarthi-head .saarthi-logo{width:34px;height:34px;filter:brightness(0) invert(1);margin-top:-4px}
+.saarthi .saarthi-launch-label{position:absolute;bottom:5px;font-size:10px;font-weight:650;letter-spacing:.01em;color:white;line-height:1}
+.saarthi.saarthi-open .saarthi-head{display:none}
+.saarthi .saarthi-body{display:flex;flex-direction:column;position:fixed;bottom:24px;right:24px;width:min(430px,calc(100vw - 32px));height:min(710px,calc(100dvh - 48px));padding:0;background:#fbfaf4;border:1px solid #d1d9cb;border-radius:18px;box-shadow:0 16px 54px #1e392c3d;overflow:hidden;animation:saarthi-slide .27s cubic-bezier(.2,.7,.3,1) both}
+.saarthi-panelhead{display:flex;align-items:center;gap:.75rem;padding:14px 16px;background:#eaf0e8;border-bottom:1px solid #d5ded2;flex:0 0 auto}
+.saarthi-panelhead .saarthi-title strong{font-size:1.25rem}
+.saarthi-panelhead .saarthi-title span{font-size:.82rem}
+.saarthi-close{width:40px;height:40px;flex:0 0 40px;border:0;border-radius:50%;background:transparent;color:#355b4e;font-size:29px;line-height:1;cursor:pointer}
+.saarthi-close:hover{background:#dce7dd}
+.saarthi-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:15px 15px 12px}
+.saarthi .saarthi-log{max-height:none;overflow:visible}
+.saarthi .saarthi-msg{font-size:.94rem;max-width:100%}
+.saarthi .saarthi-msg.user{max-width:90%}
+.saarthi .saarthi-form{flex:0 0 auto;margin:0;padding:10px 15px 0;border-top:1px solid var(--saarthi-rule);background:#fffefa}
+.saarthi .saarthi-input{min-height:54px;max-height:100px}
+.saarthi .saarthi-form .saarthi-status{min-height:1em}
+.saarthi .saarthi-body>.saarthi-foot{font-size:.74rem;line-height:1.35;margin:0;padding:4px 15px}
+.saarthi .saarthi-body>.saarthi-tools{margin:0;padding:0 15px;font-size:.78rem;gap:.3rem .7rem}
+.saarthi .saarthi-body>.saarthi-options{margin:0 15px 8px;padding:0;border-top:1px solid var(--saarthi-rule);max-height:155px;overflow:auto;flex:0 0 auto}
+.saarthi .saarthi-share{margin:0 15px;max-height:125px;overflow:auto}
+.saarthi .saarthi-source{display:inline-block;color:#315f51;text-decoration:underline;margin-top:8px;font-size:.84rem}
+@keyframes saarthi-slide{from{opacity:0;transform:translateX(18px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:825px){
+ .saarthi{right:14px;bottom:calc(84px + env(safe-area-inset-bottom))}
+ .saarthi .saarthi-body{right:8px;bottom:calc(74px + env(safe-area-inset-bottom));width:calc(100vw - 16px);height:min(680px,calc(100dvh - 94px - env(safe-area-inset-bottom)));border-radius:15px}
+}
+@media(max-height:600px){.saarthi .saarthi-body>.saarthi-foot{display:none}.saarthi .saarthi-body>.saarthi-options{max-height:85px}}
+@media(prefers-reduced-motion:reduce){.saarthi .saarthi-body,.saarthi .saarthi-head{animation:none!important;transition:none!important}}
+.saarthi .saarthi-form .saarthi-send,.saarthi .saarthi-form .saarthi-send:hover{color:#fff!important}
+.saarthi .saarthi-body>.saarthi-foot{line-height:1.4;padding:5px 15px;font-size:.78rem}
+.saarthi .saarthi-form .saarthi-input{height:58px;min-height:54px}
+.saarthi .saarthi-form .saarthi-status:empty{min-height:0;margin:0}
+.saarthi-draft p::after{content:'▍';color:#739483;animation:saarthi-breathe 1s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.saarthi-draft p::after{animation:none}}

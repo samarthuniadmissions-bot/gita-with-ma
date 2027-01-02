@@ -17,9 +17,34 @@ globalThis.Saarthi=(()=>{
  function refs(q,i){
   return [...new Set(Array.from(String(q).matchAll(/\b(\d{1,2})[.:](\d{1,2})\b/g),m=>verses.findIndex(v=>v[0]===+m[1]&&v[1]===+m[2])).filter(n=>n>=0&&n!==i))].slice(0,2);
  }
+ const facts=[
+ {title:'Dating the Kurukshetra war',url:'https://www.asi.nic.in/admin/publications/ePublicationReportsDetails/download/30',text:'There is no established historical date for the Kurukshetra war described in the Mahabharata. An Archaeological Survey of India report discusses proposed dates around 3100, 1900, 1400 and 900 BCE, without establishing a definite date. Traditional chronologies and modern historical estimates differ. The Bhagavad Gita itself does not specify a calendar year.',hi:'महाभारत के कुरुक्षेत्र युद्ध की कोई सर्वमान्य ऐतिहासिक तिथि नहीं है। भारतीय पुरातत्व सर्वेक्षण की रिपोर्ट में 3100, 1900, 1400 और 900 ईसा पूर्व सहित विभिन्न प्रस्तावों का उल्लेख है। गीता स्वयं कोई वर्ष नहीं बताती।'},
+ {title:'The epic and its historical setting',url:'https://www.cambridge.org/core/journals/pmla/article/abs/war-in-the-mahabharata/63C5370C7BF2FB60D3B51270747EC84B',text:'Historian Romila Thapar describes the Mahabharata as an epic with a consciousness of history, rather than a text claiming historical verification. Its literary and religious significance does not establish that every narrated event happened exactly as told.',hi:'इतिहासकार रोमिला थापर महाभारत को ऐतिहासिक चेतना वाला महाकाव्य मानती हैं; प्रत्येक घटना का ऐतिहासिक प्रमाण नहीं है।'},
+ {title:'The Gita in the Mahabharata',url:'https://academic.oup.com/reference/62357/reference-article-abstract/554505713',text:'The Mahabharata narrates a dispute over the ancestral kingdom between the Pandavas and the Kauravas, cousins of the Kuru family. The Gita is Krishna’s dialogue with Arjuna immediately before the war. The first chapter introduces Arjuna’s moral crisis about fighting his relatives.',hi:'महाभारत में पांडव और कौरव कुरु वंश की दो शाखाएँ हैं। राज्य के विवाद के कारण युद्ध होता है। उससे पहले कृष्ण अर्जुन को उपदेश देते हैं।'},
+ {title:'Kurukshetra and Jyotisar',url:'https://www.cambridge.org/core/books/abs/dancing-girl/vedic-age/F051E383FC9732156554D11DC68EF4EF',text:'Kurukshetra is in present-day Haryana, India, north of Delhi. Jyotisar is traditionally associated with Krishna’s teaching to Arjuna. Gita 1.1 identifies Kurukshetra as the sacred field where the two sides assembled.',hi:'कुरुक्षेत्र आज हरियाणा, भारत में है। ज्योतिसर को परंपरागत रूप से कृष्ण के अर्जुन को उपदेश देने का स्थान माना जाता है।'}
+ ];
+ const canon=s=>String(s||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
+ const stopWords=new Set('a an the of to it is was are were be been this that these those and or with by for from in on at as about what which who whom when where why how did do does can could should would i me my you your he his she her they their them we our explain please meaning shloka verse tell say know also more'.split(' '));
+ function queryWithHistory(q,history=[]){
+  const previous=history.filter(m=>m.role==='user').at(-1)?.content||'';
+  return /\b(it|they|he|she|this|that|there|then|those|them)\b/i.test(q)&&previous?previous+' '+q:q;
+ }
+ function factualContext(i,q,history=[]){
+  const text=queryWithHistory(q,history),battle=/kurukshetra|mahabharat|battle|war|युद्ध|कुरुक्षेत्र/i.test(text);
+  if(!battle)return null;
+  if(/\b(when|date|year|century|how long ago|which era)\b|कब|किस वर्ष|तिथि/i.test(q)&&!/how (many days|long did)|duration|कितने दिन/i.test(q))return facts[0];
+  if(/\b(where|location|which state|which place)\b|कहाँ|कहां|स्थान/i.test(q))return facts[3];
+  if(/\b(evidence|historically|really happen|historical proof|is it real)\b/i.test(q))return facts[1];
+  return null;
+ }
+ function relevantVerses(i,q){
+  const terms=[...new Set(canon(q).match(/[a-z0-9]{2,}/g)||[])].filter(x=>!stopWords.has(x)).slice(0,16);
+  if(!terms.length)return [];
+  return verses.map((v,n)=>{const vocabulary=new Set(canon(v[3]+' '+v[4]+' '+v[5]+' '+v[6]).split(/[^a-z0-9]+/));return {n,score:n===i?0:terms.reduce((x,t)=>x+(vocabulary.has(t)?1:0),0)*(v[0]===lesson(i)[0]?1.1:1)}}).filter(x=>x.score>=Math.min(2,terms.length)).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.n);
+ }
  function contextFor(i,q=''){
   const v=lesson(i);if(!v)throw Error('No lesson');
-  const ch=chapters[v[0]-1],others=[...new Set([...nearby(i),...refs(q,i)])];
+  const ch=chapters[v[0]-1],others=[...new Set([...refs(q,i),...relevantVerses(i,q),...nearby(i)])];
   return {
    i,verse:num(i),chapter:ch[0]+' ('+ch[1]+')',
    sanskrit:clean(v[2]),roman:clean(v[3]),gloss:clean(v[4]),meaning:clean(v[5]),alternate:clean(v[6]),hindi:hin(i),
@@ -38,8 +63,8 @@ globalThis.Saarthi=(()=>{
  function systemPrompt(i,q){
   const c=contextFor(i,q);
   return [
-   'You are Saarthi, a patient study companion on Maa Teaches Geeta. You are not Maa, Krishna, a guru, or a human. Answer questions about the current Bhagavad Gita shloka and its relevant context, not unrelated topics.',
-   'Use the lesson sources below as evidence. Distinguish wording from your interpretation. Never invent a verse quotation, scripture citation, a statement attributed to Maa, or a historical detail. If the answer is not supported, explain what is unknown. Be respectful of different traditions. Keep answers concise (1–3 short paragraphs). Answer in Hindi if the question is in Hindi, otherwise English. Cite current or nearby verse number for any claim based on the lesson; make an everyday example clearly an example.',
+   'You are Saarthi, a patient study companion on Maa Teaches Geeta. You are not Maa, Krishna, a guru, or a human. Answer open-ended questions about the Bhagavad Gita, Mahabharata story, historical context, philosophy and practical meaning. Answer the actual question directly, not merely the open verse.',
+   'Use the lesson sources below as evidence. Distinguish wording from your interpretation. Never invent a verse quotation, scripture citation, a statement attributed to Maa, or a historical detail. Distinguish tradition from established history; explain uncertainty instead of guessing. Use previous discussion to understand follow-up questions. Answer first in natural sentences. Be respectful of different traditions. Keep answers concise (1–3 short paragraphs). Answer in Hindi if the question is in Hindi, otherwise English. Cite current or nearby verse number for any claim based on the lesson; make an everyday example clearly an example.',
    'Current verse: Bhagavad Gita '+c.verse+'; chapter: '+c.chapter,
    'Sanskrit text: '+c.sanskrit,
    'Roman transliteration: '+c.roman,
@@ -48,8 +73,19 @@ globalThis.Saarthi=(()=>{
    c.hindi?'Hindi commentary: '+c.hindi:'',
    'Word meanings: '+c.gloss,
    'Chapter reflection prompt (not scripture): '+c.reflection,
-   'Nearby and explicitly referenced verses:\n'+c.others.map(v=>'Bhagavad Gita '+v.verse+': '+v.meaning).join('\n')
+   'Relevant verses:\n'+c.others.slice(0,5).map(v=>'Bhagavad Gita '+v.verse+': '+v.meaning.slice(0,500)).join('\n'),
+   'Historical and narrative reference notes:\n'+facts.map(x=>x.title+': '+x.text+' Source: '+x.url).join('\n')
   ].filter(Boolean).join('\n\n').slice(0,9500);
+ }
+ function compactPrompt(i,q){
+  const c=contextFor(i,q),isHistory=/kurukshetra|mahabharat|battle|war|history|historical|pandava|kaurava/i.test(q);
+  return [
+   'You are Saarthi, a respectful Bhagavad Gita study companion. Answer the learner’s actual question directly in plain language. Use the given evidence, distinguish interpretation from scripture and tradition from history, and admit uncertainty. Cite relevant verse numbers, not invented quotations. Give a practical example only when helpful. Answer in Hindi if asked in Hindi, otherwise in English. Keep it to two short paragraphs.',
+   'Current Bhagavad Gita '+c.verse+': '+c.meaning,
+   'Key words: '+c.gloss.slice(0,440),
+   'Relevant verses: '+c.others.slice(0,2).map(v=>v.verse+': '+v.meaning.slice(0,400)).join('\n'),
+   isHistory?facts.map(x=>x.title+': '+x.text).join('\n'):''
+  ].filter(Boolean).join('\n').slice(0,3000);
  }
  function sharePrompt(i,q){
   // Do not transmit the prepared prompt automatically. The learner decides whether to copy and paste it.
@@ -81,11 +117,13 @@ globalThis.Saarthi=(()=>{
   const n=num(i),heading=L('Understand and explain Shloka '+n,'श्लोक '+n+' को समझें और समझाएँ');
   return `<section class="saarthi" data-verse-index="${i}" aria-label="Saarthi">
     <button type="button" class="saarthi-head" data-saarthi="toggle" aria-expanded="false" aria-controls="saarthi-body">
-      <img class="saarthi-logo" src="/favicon.svg" alt="" width="39" height="39"><span class="saarthi-title"><strong>Saarthi <span lang="sa" style="font:inherit">· सारथी</span></strong><span>${heading}</span></span>${chev}
+      <img class="saarthi-logo" src="/favicon.svg" alt="" width="34" height="34"><span class="saarthi-launch-label">Saarthi</span>
     </button>
-    <div class="saarthi-body" id="saarthi-body" hidden>
-      <p class="saarthi-intro">${L('Understand this verse, find its context, and practise explaining it to someone else.','इस श्लोक का अर्थ, संदर्भ और दूसरों को समझाने का अभ्यास करें।')}</p>
-      <button class="saarthi-explain" type="button" data-saarthi="note" data-note="explain">
+    <aside class="saarthi-body" id="saarthi-body" aria-label="Saarthi" hidden>
+      <div class="saarthi-panelhead"><img class="saarthi-logo" src="/favicon.svg" alt="" width="38" height="38"><span class="saarthi-title"><strong>Saarthi</strong><span>Study companion · Shloka ${n}</span></span><button class="saarthi-close" type="button" data-saarthi="close" aria-label="Close Saarthi">×</button></div>
+      <div class="saarthi-scroll">
+      <p class="saarthi-intro">${L('Namaste. Ask me about this shloka, the Gita, the story around it, or a follow-up.','इस श्लोक का अर्थ, संदर्भ और दूसरों को समझाने का अभ्यास करें।')}</p>
+      <button class="saarthi-explain" type="button" data-saarthi="example" data-question="Explain this shloka in simple English.">
         <span class="saarthi-explain-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2V5zm9 2v14M6 10l3 1M15 11l3-1"/></svg></span>
         <span><strong>${L('Explain this shloka in simple English','इस श्लोक को सरल अंग्रेज़ी में समझें')}</strong><small>${L('Learn the meaning and how to explain it to others','अर्थ समझें और दूसरों को समझाने का तरीका सीखें')}</small></span>
       </button>
@@ -100,9 +138,10 @@ globalThis.Saarthi=(()=>{
         <span>${L('Want a more conversational explanation or an everyday example?','अधिक सरल व्याख्या या उदाहरण चाहिए?')}</span>
         <button type="button" class="saarthi-textbtn" data-saarthi="explain-ai">${L('Get an AI explanation','AI से और समझें')}</button>
       </div>
+      </div>
       <form class="saarthi-form">
         <label for="saarthi-question">${L('What would you like to understand?','आप क्या समझना चाहते हैं?')}</label>
-        <textarea class="saarthi-input" id="saarthi-question" rows="2" maxlength="1000" required placeholder="${L('Ask about this shloka or its meaning…','इस श्लोक या उसके अर्थ के बारे में पूछें…')}"></textarea>
+        <textarea class="saarthi-input" id="saarthi-question" rows="2" maxlength="1000" required placeholder="${L('Ask a question or a follow-up…','इस श्लोक या उसके अर्थ के बारे में पूछें…')}"></textarea>
         <div class="saarthi-form-actions">
           <button type="button" class="saarthi-mic" data-saarthi="mic" aria-pressed="false" aria-describedby="saarthi-mic-note">${svgMic}<span>${L('Dictate','बोलें')}</span></button>
           <button type="button" class="saarthi-cancel" data-saarthi="cancel" hidden>${L('Stop','रोकें')}</button>
@@ -110,7 +149,7 @@ globalThis.Saarthi=(()=>{
         </div>
         <div class="saarthi-status" role="status" aria-live="polite"></div>
       </form>
-      <p class="saarthi-foot" id="saarthi-mic-note">${L('Mic dictation uses your browser’s speech service and may process audio online; review the words before sending. The lesson notes are instant. AI answers run on your device; Quick AI may download about 30–50 MB on the first question. AI interpretations can be mistaken.','माइक्रोफ़ोन आपके ब्राउज़र की वाणी सेवा उपयोग करता है और आवाज़ ऑनलाइन संसाधित हो सकती है; भेजने से पहले शब्द जाँच लें। पाठ की सामग्री तुरंत उपलब्ध है। AI उत्तर आपके उपकरण पर बनते हैं; पहली बार Quick AI लगभग 30–50 MB डाउनलोड कर सकता है। AI की व्याख्या गलत भी हो सकती है।')}</p>
+      <p class="saarthi-foot" id="saarthi-mic-note">${L('AI runs on your device; first use may need ~0.5 GB. Mic uses your browser’s speech service. AI can make mistakes.','माइक्रोफ़ोन आपके ब्राउज़र की वाणी सेवा उपयोग करता है और आवाज़ ऑनलाइन संसाधित हो सकती है; भेजने से पहले शब्द जाँच लें। पाठ की सामग्री तुरंत उपलब्ध है। AI उत्तर आपके उपकरण पर बनते हैं; पहली बार संवादी AI लगभग 0.5 GB डाउनलोड कर सकता है। AI की व्याख्या गलत भी हो सकती है।')}</p>
       <div class="saarthi-tools">
         <button class="saarthi-textbtn" type="button" data-saarthi="deeper" hidden>${L('Try full AI (~0.5 GB download)','पूरा AI आज़माएँ (लगभग 0.5 GB डाउनलोड)')}</button>
         <button class="saarthi-textbtn" type="button" data-saarthi="share">${L('Continue with ChatGPT','ChatGPT में आगे पूछें')}</button>
@@ -125,17 +164,17 @@ globalThis.Saarthi=(()=>{
         <summary>${L('AI options','AI विकल्प')}</summary>
         <label for="saarthi-mode">${L('Answer mode','उत्तर का प्रकार')}</label>
         <select id="saarthi-mode">
-          <option value="auto">${L('Automatic (browser AI or Quick AI)','स्वचालित (ब्राउज़र AI या Quick AI)')}</option>
-          <option value="quick">${L('Quick AI: find a source passage (English)','Quick AI: पाठ में उत्तर खोजें (अंग्रेज़ी)')}</option>
+          <option value="auto">${L('Conversational AI (device only)','संवादी AI (उपकरण पर)')}</option>
+          <option value="quick">${L('Source lookup only (English)','Quick AI: पाठ में उत्तर खोजें (अंग्रेज़ी)')}</option>
           <option value="deep">${L('Full local AI: more detailed conversation','पूरा स्थानीय AI: विस्तृत संवाद')}</option>
         </select>
-        <p class="saarthi-foot">${L('Full local AI uses an optional ~0.5 GB model download and can be slow on older phones. Quick AI extracts excerpts, not original interpretations. If an answer is missing, use ChatGPT or check the translation.','पूरा स्थानीय AI लगभग 0.5 GB का अतिरिक्त मॉडल डाउनलोड करता है और पुराने फ़ोन पर धीमा हो सकता है। Quick AI पाठ के अंश खोजता है, नई व्याख्या नहीं करता। उत्तर न मिले तो ChatGPT या अनुवाद देखें।')}</p>
+        <p class="saarthi-foot">${L('Conversational AI may download about 0.5 GB once and can be slow on older phones. Microphone audio may be processed online by your browser’s speech service; review the words before sending. Source lookup only extracts excerpts. Check important answers against the original text.','पूरा स्थानीय AI लगभग 0.5 GB का अतिरिक्त मॉडल डाउनलोड करता है और पुराने फ़ोन पर धीमा हो सकता है। Quick AI पाठ के अंश खोजता है, नई व्याख्या नहीं करता। उत्तर न मिले तो ChatGPT या अनुवाद देखें।')}</p>
         <p class="saarthi-foot"><a href="/saarthi-credits.txt" target="_blank" rel="noopener">${L('AI model and privacy information','AI मॉडल तथा गोपनीयता जानकारी')}</a></p>
       </details>
-    </div>
+    </aside>
   </section>`;
  }
- function current(){return document.querySelector('.saarthi[data-verse-index]')}
+ function current(){return document.querySelector('main .saarthi[data-verse-index]')}
  function element(selector){return state?.root?.querySelector(selector)}
  function status(msg,busy=false){
   const el=element('.saarthi-status');if(el){el.textContent=msg;el.classList.toggle('is-working',busy);}
@@ -145,9 +184,9 @@ globalThis.Saarthi=(()=>{
   state.busy=on;state.root.dataset.saarthiState=on?'thinking':'ready';
   const send=element('.saarthi-send'),cancel=element('.saarthi-cancel'),log=element('.saarthi-log'),select=element('#saarthi-mode');
   if(send)send.disabled=on;if(cancel)cancel.hidden=!on;if(log)log.setAttribute('aria-busy',String(on));if(select)select.disabled=on;
-  state.root.querySelectorAll('[data-saarthi="note"],[data-saarthi="explain-ai"]').forEach(b=>b.disabled=on);
+  state.root.querySelectorAll('[data-saarthi="note"],[data-saarthi="explain-ai"],[data-saarthi="example"]').forEach(b=>b.disabled=on);
  }
- function message(role,body,label,quote=''){
+ function message(role,body,label,quote='',source=null){
   if(!state||!state.root.isConnected)return;
   const log=element('.saarthi-log');if(!log)return;
   const box=document.createElement('div');box.className='saarthi-msg '+(role==='user'?'user':'guide');
@@ -155,7 +194,8 @@ globalThis.Saarthi=(()=>{
   const p=document.createElement('p');p.textContent=body;
   box.append(meta,p);
   if(quote){const b=document.createElement('blockquote');b.textContent=quote;box.append(b);}
-  log.append(box);log.scrollTop=log.scrollHeight;
+  if(source?.url){const a=document.createElement('a');a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=source.title+' ↗';a.className='saarthi-source';box.append(a);}
+  log.append(box);const scroll=element('.saarthi-scroll');if(scroll){if(role==='guide')scroll.scrollTop+=box.getBoundingClientRect().top-scroll.getBoundingClientRect().top-10;else scroll.scrollTop=scroll.scrollHeight;}return box;
  }
  function stopMic(reset=false){
   const r=recognition;recognition=null;
@@ -165,12 +205,15 @@ globalThis.Saarthi=(()=>{
  function stopAI(){
   seq++;if(controller){controller.abort();controller=null}
   if(builtinSession){try{builtinSession.destroy()}catch{}builtinSession=null}
+  element('.saarthi-draft')?.remove();
   if(workerJob){workerJob.reject(Error('cancelled'));workerJob=null;if(worker){worker.terminate();worker=null;}}
   if(state&&state.busy)setBusy(false);
  }
- function sync(){
-  const root=current();if(root===state?.root)return;
-  stopMic(true);stopAI();state=root?{root,i:Number(root.dataset.verseIndex),busy:false,history:[],lastQuestion:''}:null;
+ function sync(rendered=false){
+  const root=current();if(!root){if(rendered&&state){stopMic(true);stopAI();state.root.remove();state=null;}return;}
+  if(root===state?.root)return;
+  stopMic(true);stopAI();state?.root?.remove();document.body.append(root);
+  state={root,i:Number(root.dataset.verseIndex),busy:false,history:[],lastQuestion:''};
  }
  function note(which){
   const i=state.i,c=contextFor(i);
@@ -238,8 +281,10 @@ globalThis.Saarthi=(()=>{
       if(m.phase==='downloading')status(L('Loading local AI','स्थानीय AI लोड हो रहा है')+(m.percent===undefined?'…':' · '+m.percent+'%'),true);
       else if(m.phase==='cpu')status(L('Trying slower device-only mode…','धीमा उपकरण मोड आज़मा रहे हैं…'),true);
       else if(m.phase==='answering')status(L('Reading the lesson…','पाठ पढ़ रहे हैं…'),true);
-     }else if(m.type==='result'){workerJob=null;job.resolve(m);}
-     else if(m.type==='error'){workerJob=null;job.reject(Error(m.message));}
+     }else if(m.type==='delta'){
+      let box=element('.saarthi-draft');if(!box){box=message('guide','','Saarthi · '+L('Writing…','लिख रहे हैं…'));box.classList.add('saarthi-draft');}box.querySelector('p').textContent+=String(m.text||'');status(L('Writing an answer…','उत्तर लिख रहे हैं…'),true);
+     }else if(m.type==='result'){element('.saarthi-draft')?.remove();workerJob=null;job.resolve(m);}
+     else if(m.type==='error'){element('.saarthi-draft')?.remove();workerJob=null;job.reject(Error(m.message));}
     };
     worker.onerror=()=>{const job=workerJob;workerJob=null;worker?.terminate();worker=null;job?.reject(Error('Local AI unavailable'));};
    }
@@ -260,7 +305,7 @@ globalThis.Saarthi=(()=>{
    let session=await model.create({...options,initialPrompts:[{role:'system',content:systemPrompt(i,q)}],signal:controllerHere.signal});
    if(id!==seq){session.destroy();return null}
    builtinSession=session;
-   const history=state.history.slice(-6,-2).map(x=>x.role+': '+x.content.slice(0,500)).join('\n');
+   const history=state.history.slice(-7,-1).map(x=>x.role+': '+x.content.slice(0,500)).join('\n');
    let result=await session.prompt((history?'Previous discussion (not source evidence):\n'+history+'\n\n':'')+'Question: '+q,{signal:controllerHere.signal});
    let s=clean(result);
    session.destroy();builtinSession=null;controller=null;
@@ -272,16 +317,21 @@ globalThis.Saarthi=(()=>{
   const i=state.i,owner=state,id=++seq,mode=forcedMode||element('#saarthi-mode')?.value||'auto';
   q=clean(q).slice(0,1000);if(!q)return;
   stopMic();
+  const previous=state.history.slice(),expanded=queryWithHistory(q,previous);
   state.lastQuestion=q;message('user',q);state.history.push({role:'user',content:q});
   element('.saarthi-input').value='';setBusy(true);
   status(L('Looking at this shloka…','इस श्लोक को देख रहे हैं…'),true);
   try{
+   if(mode!=='quick'){
+    const evidence=factualContext(i,q,previous);
+    if(evidence){const answer=deva(q)?evidence.hi:evidence.text;message('guide',answer,'Saarthi · '+L('Historical context','ऐतिहासिक संदर्भ'),'',evidence);state.history.push({role:'assistant',content:answer});return;}
+   }
    if(mode==='auto'){
-    const answer=await browserAnswer(i,q,id);
+    const answer=await browserAnswer(i,expanded,id);
     if(id!==seq||state!==owner)return;
     if(answer){message('guide',answer,'Saarthi · '+L('Browser AI','ब्राउज़र AI')+' · '+num(i));state.history.push({role:'assistant',content:answer});status('');return;}
    }
-   if(mode!=='deep'){
+   if(mode==='quick'){
     if(deva(q)){
      const advice=L('Quick AI searches English source passages. Choose Full local AI in AI options (about 0.5 GB once), or prepare your question for ChatGPT. The Hindi meaning is available instantly under Meaning in brief.','Quick AI अंग्रेज़ी स्रोत में उत्तर खोजता है। AI विकल्प में पूरा स्थानीय AI चुनें (एक बार लगभग 0.5 GB), या प्रश्न ChatGPT के लिए तैयार करें। सरल अर्थ में हिंदी अर्थ तुरंत उपलब्ध है।');
      message('guide',advice,'Saarthi · '+L('Study options','अध्ययन विकल्प'));element('[data-saarthi=deeper]').hidden=false;status('');return;
@@ -300,14 +350,15 @@ globalThis.Saarthi=(()=>{
     }else {message('guide',L('I could not find a reliable answer directly in the lesson. Try a more specific question, Full local AI, or ChatGPT.','पाठ में विश्वसनीय उत्तर नहीं मिला। थोड़ा स्पष्ट प्रश्न पूछें, पूरा स्थानीय AI चुनें या ChatGPT का उपयोग करें।'),'Saarthi · '+L('No direct passage found','सीधा अंश नहीं मिला'));element('[data-saarthi=deeper]').hidden=false;}
     return;
    }
-   const messages=[{role:'system',content:systemPrompt(i,q)},...state.history.slice(-5,-1).map(x=>({role:x.role,content:x.content.slice(0,650)})),{role:'user',content:q}];
+   const messages=[{role:'system',content:compactPrompt(i,expanded)},...state.history.slice(-5,-1).map(x=>({role:x.role,content:x.content.slice(0,300)})),{role:'user',content:q}];
    const result=await localAnswer('deep',{question:q,messages},id);
    if(id!==seq||state!==owner)return;
    message('guide',result.text,'Saarthi · '+L('Local AI interpretation','स्थानीय AI व्याख्या')+' · '+num(i));
    state.history.push({role:'assistant',content:result.text});status('');
   }catch(e){
    if(id!==seq||state!==owner)return;
-   message('guide',L('The on-device AI could not load or complete on this browser. The lesson notes above still work. You can prepare your question for ChatGPT instead.','इस ब्राउज़र में स्थानीय AI लोड या पूरा नहीं हो सका। ऊपर पाठ की मूल सामग्री उपलब्ध है। आप प्रश्न ChatGPT के लिए तैयार कर सकते हैं।'),'Saarthi · '+L('AI not available','AI उपलब्ध नहीं'));
+   message('guide',L('I couldn’t load conversational AI on this device. Try again on Wi-Fi or use the source lookup option. Here are the relevant verse sources; you can also continue with ChatGPT.','इस ब्राउज़र में स्थानीय AI लोड या पूरा नहीं हो सका। ऊपर पाठ की मूल सामग्री उपलब्ध है। आप प्रश्न ChatGPT के लिए तैयार कर सकते हैं।'),'Saarthi · '+L('AI not available','AI उपलब्ध नहीं'));
+   const relevant=contextFor(i,expanded).others.slice(0,2);if(relevant.length)message('guide',relevant.map(x=>x.verse+' — '+x.meaning).join('\n\n'),L('Related lesson sources (not an AI answer)','संबंधित पाठ स्रोत'));
    status('');
   }finally{
    if(id===seq&&state===owner){setBusy(false);status('');}
@@ -330,9 +381,10 @@ globalThis.Saarthi=(()=>{
  function click(e){
   const btn=e.target.closest?.('[data-saarthi]');if(!btn)return;sync();if(!state||!state.root.contains(btn))return;
   const action=btn.dataset.saarthi;
-  if(action==='toggle'){
-   const panel=element('.saarthi-body'),open=panel.hidden;panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));if(!open)stopMic(true);
-  }else if(action==='note'&&!state.busy)note(btn.dataset.note);
+  if(action==='toggle'||action==='close'){
+   const panel=element('.saarthi-body'),launch=element('.saarthi-head'),open=action==='toggle'&&panel.hidden;panel.hidden=!open;launch.setAttribute('aria-expanded',String(open));state.root.classList.toggle('saarthi-open',open);if(open){element('.saarthi-close').focus();}else{stopMic(true);launch.focus();}
+  }else if(action==='example'&&!state.busy){ask(btn.dataset.question);}
+  else if(action==='note'&&!state.busy)note(btn.dataset.note);
   else if(action==='mic')speech();
   else if(action==='cancel'){stopAI();status(L('Question stopped.','प्रश्न रोक दिया।'));}
   else if(action==='clear')clear();
@@ -342,10 +394,11 @@ globalThis.Saarthi=(()=>{
   else if(action==='copy')copy();
  }
  if(typeof document!=='undefined'){
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state?.root.classList.contains('saarthi-open')&&!document.querySelector('dialog[open]'))element('.saarthi-close').click();});
   document.addEventListener('click',click);document.addEventListener('submit',e=>{
    if(!e.target.matches('.saarthi-form'))return;e.preventDefault();sync();if(state)ask(element('.saarthi-input').value);
   });
   window.addEventListener('pagehide',()=>{stopMic(true);stopAI();worker?.terminate();worker=null;});
  }
- return {markup,sync,contextFor,sourcesFor,systemPrompt,sharePrompt,explanationFor};
+ return {markup,sync,contextFor,sourcesFor,systemPrompt,compactPrompt,sharePrompt,explanationFor,factualContext,relevantVerses,queryWithHistory};
 })();

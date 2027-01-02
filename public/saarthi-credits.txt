@@ -4,11 +4,9 @@ Saarthi uses the original website's Bhagavad Gita lesson sources, including the
 Sanskrit verses, attributed translations, word meanings and nearby verses.
 Instant study notes are excerpts of those sources, not AI-generated answers.
 
-Optional AI runs in your browser, without a paid API or a server model key.
+Conversational AI runs in your browser, without a paid API or a server model key.
 Where the browser's on-device LanguageModel API is already available, Saarthi
-uses it in automatic mode. Otherwise Quick AI uses the extractive MobileBERT
-question-answering model (English). Full local AI uses Qwen2.5-0.5B-Instruct
-for generated interpretations. These models are not Maa or ChatGPT and can
+uses it in automatic mode. Otherwise conversational AI defaults to Qwen2.5-0.5B-Instruct for generated interpretations, using relevant verses across all 18 chapters and the current conversation. Source lookup mode uses the extractive MobileBERT question-answering model (English). Independently sourced historical context is supplied immediately when relevant. These models are not Maa or ChatGPT and can
 make mistakes. A model's answer should not be treated as authoritative scripture.
 
 Public model weights/runtime downloads are cached by the browser; download sizes
@@ -32,3 +30,5 @@ Model resources (pinned public ONNX conversions):
   https://github.com/huggingface/transformers.js
 • Chrome Language Model API documentation
   https://developer.chrome.com/docs/ai/prompt-api
+
+Historical references: Archaeological Survey of India (Excavations at Bhagwanpura); Romila Thapar, War in the Mahabharata; Oxford Bibliographies, Mahabharata; Balaji Sadasivan, The Vedic Age. Links appear in Saarthi where relevant.
